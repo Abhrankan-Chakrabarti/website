@@ -130,6 +130,19 @@ stverify verify-dir /models/llama-3-70b-instruct /etc/stverify/signing.pub</code
         <span style="color: #7ee787;">mountPath:</span> <span style="color: #a5d6ff;">/etc/stverify</span>
         <span style="color: #7ee787;">readOnly:</span> <span style="color: #79c0ff;">true</span></code></pre>
 
+            <h2>Measured Stack Performance &amp; Unified Deployment</h2>
+            <p>
+                Security primitives on AI clusters cannot introduce multi-second boot bottlenecks or network jitter. Criterion and Go microbenchmarks (measured on AMD Ryzen 3 7330U, Windows x86_64) confirm sub-microsecond parsing and multi-gigabyte-per-second parallel shard verification:
+            </p>
+            <ul>
+                <li><strong>Layer 1/2 (<code>spdm-attest</code>):</strong> <code>761.45 ns</code> SPDM 1.2 4-block wire-format decode; <code>6.18 ms</code> full X.509/DICE chain + NIST P-384 quote + golden PCR verification.</li>
+                <li><strong>Layer 3 (<code>enclave-xdp</code>):</strong> <code>16.61 ns/op</code> zero-alloc RoCEv2 BTH opcode inspection helper; kernel <code>BPF_PROG_TEST_RUN</code> packet-rate suite included for Linux GPU nodes.</li>
+                <li><strong>Layer 4 (<code>stverify</code>):</strong> <code>426.39 MiB/s</code> single-shard 64 KB streaming; <strong><code>2.00 GiB/s</code></strong> mean parallel multi-shard verification (8 &times; 8 MiB shards via Rayon).</li>
+            </ul>
+            <p>
+                All three components compose into a single deployable Kubernetes Helm v3 stack via <a href="https://github.com/foxhackerzdevs/sovereign-ai-guard" target="_blank" rel="noopener noreferrer"><code>sovereign-ai-guard</code></a>—enforcing sequential <code>spdm-attest</code> and <code>stverify</code> <code>initContainer</code> gates alongside the <code>enclave-xdp</code> host-network DaemonSet.
+            </p>
+
             <h2>Conclusion: Verifiable Primitives Over Complex Perimeters</h2>
             <p>
                 Hyperscale AI factories are rapidly becoming critical national infrastructure. Securing them doesn't come from bolting heavy, opaque security agents onto every node—it comes from composing small, auditable, hardware-rooted cryptographic primitives from the silicon die all the way up to the model weights loaded into VRAM.
@@ -137,8 +150,9 @@ stverify verify-dir /models/llama-3-70b-instruct /etc/stverify/signing.pub</code
 
             <h2>Project Links &amp; Resources</h2>
             <ul>
+                <li><strong>Unified Helm Stack (sovereign-ai-guard):</strong> <a href="https://github.com/foxhackerzdevs/sovereign-ai-guard" target="_blank" rel="noopener noreferrer">github.com/foxhackerzdevs/sovereign-ai-guard</a></li>
                 <li><strong>Layer 4 Model Verifier (stverify):</strong> <a href="https://github.com/foxhackerzdevs/stverify" target="_blank" rel="noopener noreferrer">github.com/foxhackerzdevs/stverify</a></li>
-                <li><strong>Layer 3 Fabric Guard (enclave-xdp):</strong> <a href="https://github.com/foxhackerzdevs/enclave-xdp" target="_blank" rel="noopener noreferrer">github.com/foxhackerzdevs/enclave-xdp</a></li>
+                <li><strong>Layer 3 Fabric Guard (enclave-xdp):</strong> <a href="https://github.com/foxhackerzdevs/enclave-xdp" target="_blank" rel="noopener noreferrer">github.com/foxhackerzdevs/enclave-xdp</a> (<a href="https://pkg.go.dev/github.com/foxhackerzdevs/enclave-xdp" target="_blank" rel="noopener noreferrer">pkg.go.dev</a>)</li>
                 <li><strong>Layer 1/2 Hardware Attestation (spdm-attest):</strong> <a href="https://github.com/foxhackerzdevs/spdm-attest" target="_blank" rel="noopener noreferrer">github.com/foxhackerzdevs/spdm-attest</a></li>
                 <li><strong>Rust Crates:</strong> <a href="https://crates.io/crates/stverify" target="_blank" rel="noopener noreferrer">crates.io/crates/stverify</a> &bull; <a href="https://crates.io/crates/spdm-attest" target="_blank" rel="noopener noreferrer">crates.io/crates/spdm-attest</a></li>
                 <li><strong>API Documentation:</strong> <a href="https://docs.rs/stverify" target="_blank" rel="noopener noreferrer">docs.rs/stverify</a> &bull; <a href="https://docs.rs/spdm-attest" target="_blank" rel="noopener noreferrer">docs.rs/spdm-attest</a></li>
