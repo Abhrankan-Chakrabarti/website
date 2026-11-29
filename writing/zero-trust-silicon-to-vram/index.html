@@ -63,7 +63,7 @@
             </p>
             <ul>
                 <li><strong>Immutable Fused Keys:</strong> Each Blackwell GPU embeds an asymmetric device identity key fused into silicon at manufacturing, inaccessible to the host kernel, hypervisor, or Baseboard Management Controller (BMC).</li>
-                <li><strong>SPDM Measurement Quotes &amp; Verification:</strong> Using the Security Protocol and Data Model (SPDM 1.2/1.3), the GPU generates a signed cryptographic quote measuring its boot firmware, microcode version, and debug-fuse state. To automate this pre-release gate, I open-sourced <a href="https://github.com/foxhackerzdevs/spdm-attest" target="_blank" rel="noopener noreferrer"><code>spdm-attest</code> (v0.1.1)</a>—a pure-Rust validator for PCIe SPDM quotes, DICE certificate chains, and golden PCR manifests.</li>
+                <li><strong>SPDM Measurement Quotes &amp; Verification:</strong> Using the Security Protocol and Data Model (SPDM 1.2/1.3), the GPU generates a signed cryptographic quote measuring its boot firmware, microcode version, and debug-fuse state. To automate this pre-release gate, I open-sourced <a href="https://github.com/foxhackerzdevs/spdm-attest" target="_blank" rel="noopener noreferrer"><code>spdm-attest</code> (v0.1.2)</a>—a pure-Rust validator for PCIe SPDM quotes, DICE certificate chains, and golden PCR manifests.</li>
                 <li><strong>KMS Release Gate:</strong> The tenant’s Key Management Service (KMS) verifies the GPU's SPDM quote against the manufacturer's Remote Attestation Service and Reference Integrity Manifest (RIM) before releasing the decryption keys for the tenant's storage volume.</li>
             </ul>
 
