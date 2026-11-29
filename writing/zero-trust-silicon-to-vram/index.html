@@ -63,7 +63,7 @@
             </p>
             <ul>
                 <li><strong>Immutable Fused Keys:</strong> Each Blackwell GPU embeds an asymmetric device identity key fused into silicon at manufacturing, inaccessible to the host kernel, hypervisor, or Baseboard Management Controller (BMC).</li>
-                <li><strong>SPDM Measurement Quotes &amp; Verification:</strong> Using the Security Protocol and Data Model (SPDM 1.2/1.3), the GPU generates a signed cryptographic quote measuring its boot firmware, microcode version, and debug-fuse state. To automate this pre-release gate, I open-sourced <a href="https://github.com/foxhackerzdevs/spdm-attest" target="_blank" rel="noopener noreferrer"><code>spdm-attest</code> (v0.1.0)</a>—a pure-Rust validator for PCIe SPDM quotes, DICE certificate chains, and golden PCR manifests.</li>
+                <li><strong>SPDM Measurement Quotes &amp; Verification:</strong> Using the Security Protocol and Data Model (SPDM 1.2/1.3), the GPU generates a signed cryptographic quote measuring its boot firmware, microcode version, and debug-fuse state. To automate this pre-release gate, I open-sourced <a href="https://github.com/foxhackerzdevs/spdm-attest" target="_blank" rel="noopener noreferrer"><code>spdm-attest</code> (v0.1.1)</a>—a pure-Rust validator for PCIe SPDM quotes, DICE certificate chains, and golden PCR manifests.</li>
                 <li><strong>KMS Release Gate:</strong> The tenant’s Key Management Service (KMS) verifies the GPU's SPDM quote against the manufacturer's Remote Attestation Service and Reference Integrity Manifest (RIM) before releasing the decryption keys for the tenant's storage volume.</li>
             </ul>
 
@@ -82,7 +82,7 @@
             </p>
             <ul>
                 <li><strong>Partition Keys (PKeys) &amp; GUID Binding:</strong> Switch ports and Host Channel Adapters (HCAs) enforce 16-bit Partition Keys in hardware on every packet, preventing cross-tenant RDMA memory access.</li>
-                <li><strong>The Kernel &amp; Network Telemetry Gap:</strong> Because RDMA bypasses the traditional Linux kernel TCP/IP stack (kernel-bypass), conventional userspace IDS agents and socket monitors are blind to anomalous east-west traffic, unauthorized control-plane bursts, or rogue egress attempts from compromised inference pods. To bridge this blind spot, I built and open-sourced <a href="https://github.com/foxhackerzdevs/enclave-xdp" target="_blank" rel="noopener noreferrer"><code>enclave-xdp</code> (v0.1.1)</a>—a zero-copy eBPF/XDP probe inspecting packet headers and RoCEv2 BTH opcodes at wire speed without breaking zero-copy performance.</li>
+                <li><strong>The Kernel &amp; Network Telemetry Gap:</strong> Because RDMA bypasses the traditional Linux kernel TCP/IP stack (kernel-bypass), conventional userspace IDS agents and socket monitors are blind to anomalous east-west traffic, unauthorized control-plane bursts, or rogue egress attempts from compromised inference pods. To bridge this blind spot, I built and open-sourced <a href="https://github.com/foxhackerzdevs/enclave-xdp" target="_blank" rel="noopener noreferrer"><code>enclave-xdp</code> (v0.1.2)</a>—a zero-copy eBPF/XDP probe inspecting packet headers and RoCEv2 BTH opcodes at wire speed without breaking zero-copy performance.</li>
             </ul>
 
             <h2>Layer 4: Closing the Artifact Supply-Chain Gap with stverify</h2>
@@ -90,7 +90,7 @@
                 Silicon isolation protects data in use, and interconnect encryption protects data in transit—but neither can stop a workload that voluntarily loads poisoned model weights into VRAM at startup.
             </p>
             <p>
-                To close this pre-load supply-chain gap, I built and open-sourced <a href="https://github.com/foxhackerzdevs/stverify" target="_blank" rel="noopener noreferrer"><code>stverify</code> (v0.2.5)</a>—a zero-bloat cryptographic signer and integrity verifier written in pure Rust for <code>.safetensors</code> model shards.
+                To close this pre-load supply-chain gap, I built and open-sourced <a href="https://github.com/foxhackerzdevs/stverify" target="_blank" rel="noopener noreferrer"><code>stverify</code> (v0.2.6)</a>—a zero-bloat cryptographic signer and integrity verifier written in pure Rust for <code>.safetensors</code> model shards.
             </p>
 
             <h3>Architectural Design Principles</h3>
@@ -113,7 +113,7 @@ stverify verify-dir /models/llama-3-70b-instruct /etc/stverify/signing.pub</code
 
             <pre><code><span style="color: #79c0ff;">initContainers:</span>
   - <span style="color: #7ee787;">name:</span> <span style="color: #a5d6ff;">verify-weights</span>
-    <span style="color: #7ee787;">image:</span> <span style="color: #a5d6ff;">ghcr.io/foxhackerzdevs/stverify:0.2.5</span>
+    <span style="color: #7ee787;">image:</span> <span style="color: #a5d6ff;">ghcr.io/foxhackerzdevs/stverify:0.2.6</span>
     <span style="color: #7ee787;">securityContext:</span>
       <span style="color: #7ee787;">readOnlyRootFilesystem:</span> <span style="color: #79c0ff;">true</span>
       <span style="color: #7ee787;">runAsNonRoot:</span> <span style="color: #79c0ff;">true</span>
