@@ -980,6 +980,26 @@
           </div>
         </article>
 
+        <article class="lab-panel lab-panel--wide" data-lab-category="crypto" aria-labelledby="zt-demo-title">
+          <div class="lab-panel-heading">
+            <div>
+              <p class="lab-eyebrow">Confidential Computing &amp; Rust</p>
+              <h2 id="zt-demo-title">Sovereign AI Zero-Trust Live Demo</h2>
+            </div>
+            <span class="lab-status">Live EC2 API</span>
+          </div>
+          <p class="lab-copy">
+            Execute real cryptographic hardware attestation (<code>spdm-attest</code> over PCIe DOE loopback) and parallel <code>.safetensors</code> Ed25519 verification (<code>stverify</code>) directly against <code>lab-api</code>.
+          </p>
+          <div class="lab-actions" style="flex-wrap: wrap; gap: 0.5rem;">
+            <button id="run-spdm-valid" class="lab-button" type="button">Run SPDM Quote Verify</button>
+            <button id="run-spdm-tamper" class="lab-button lab-button--secondary" type="button">Simulate Tampered VBIOS</button>
+            <button id="run-stverify-valid" class="lab-button" type="button">Sign &amp; Verify .safetensors</button>
+            <button id="run-stverify-tamper" class="lab-button lab-button--secondary" type="button">Simulate Tampered Shard</button>
+          </div>
+          <pre id="zt-demo-output" class="lab-code" aria-live="polite">Click any button above to run live Rust cryptographic verification via lab-api.</pre>
+        </article>
+
         <article class="lab-panel lab-panel--wide" data-lab-category="system" aria-labelledby="snapshot-title">
           <div class="lab-panel-heading">
             <div>

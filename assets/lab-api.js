@@ -3166,3 +3166,26 @@ validateFibonacciInput();
 validateGcdInputs();
 validateNtExplorerInput();
 initNtExplorerUrl();
+
+function initZeroTrustLabDemo() {
+  const output = document.getElementById("zt-demo-output");
+  if (!output) return;
+
+  async function runDemo(path) {
+    output.textContent = "Running cryptographic verification on EC2 lab-api...";
+    try {
+      const res = await fetch(`${API_BASE}${path}`);
+      const data = await res.json();
+      output.textContent = JSON.stringify(data, null, 2);
+    } catch (err) {
+      output.textContent = `Request failed: ${err && err.message ? err.message : String(err)}`;
+    }
+  }
+
+  document.getElementById("run-spdm-valid")?.addEventListener("click", () => runDemo("/v1/security/spdm-demo"));
+  document.getElementById("run-spdm-tamper")?.addEventListener("click", () => runDemo("/v1/security/spdm-demo?tamper=true"));
+  document.getElementById("run-stverify-valid")?.addEventListener("click", () => runDemo("/v1/security/stverify-demo"));
+  document.getElementById("run-stverify-tamper")?.addEventListener("click", () => runDemo("/v1/security/stverify-demo?tamper=true"));
+}
+
+initZeroTrustLabDemo();
