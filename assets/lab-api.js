@@ -3170,6 +3170,7 @@ initNtExplorerUrl();
 function initZeroTrustLabDemo() {
   const output = document.getElementById("zt-demo-output");
   if (!output) return;
+  const defaultMessage = "Click any button above to run live Rust cryptographic verification via lab-api.";
 
   async function runDemo(path) {
     output.textContent = "Running cryptographic verification on EC2 lab-api...";
@@ -3186,6 +3187,9 @@ function initZeroTrustLabDemo() {
   document.getElementById("run-spdm-tamper")?.addEventListener("click", () => runDemo("/v1/security/spdm-demo?tamper=true"));
   document.getElementById("run-stverify-valid")?.addEventListener("click", () => runDemo("/v1/security/stverify-demo"));
   document.getElementById("run-stverify-tamper")?.addEventListener("click", () => runDemo("/v1/security/stverify-demo?tamper=true"));
+  document.getElementById("clear-zt-demo")?.addEventListener("click", () => {
+    output.textContent = defaultMessage;
+  });
 }
 
 initZeroTrustLabDemo();
