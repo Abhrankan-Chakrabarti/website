@@ -338,7 +338,7 @@ stverify verify-dir /models/llama-3-70b-instruct /etc/stverify/signing.pub</code
                 <li><strong>Layer 4 (<code>stverify</code>):</strong> <code>426.39 MiB/s</code> single-shard 64 KB streaming; <strong><code>2.00 GiB/s</code></strong> mean parallel multi-shard verification (8 &times; 8 MiB shards via Rayon).</li>
             </ul>
             <p>
-                All three components compose into a single deployable Kubernetes Helm v3 stack and Mutating Admission Webhook via <a href="https://github.com/foxhackerzdevs/sovereign-ai-guard" target="_blank" rel="noopener noreferrer"><code>sovereign-ai-guard</code> (v0.2.0)</a>—automatically injecting <code>spdm-attest</code> and <code>stverify</code> <code>initContainer</code> gates into any GPU Pod alongside the <code>enclave-xdp</code> host-network DaemonSet.
+                All three components compose into a single deployable Kubernetes Helm v3 stack and Mutating Admission Webhook via <a href="https://github.com/foxhackerzdevs/sovereign-ai-guard" target="_blank" rel="noopener noreferrer"><code>sovereign-ai-guard</code> (v0.3.0)</a>—automatically injecting <code>spdm-attest</code> and <code>stverify</code> <code>initContainer</code> gates into any GPU Pod alongside the <code>enclave-xdp</code> host-network DaemonSet, Grafana dashboard, and Prometheus alert rules.
             </p>
 
             <h2>Conclusion: Verifiable Primitives Over Complex Perimeters</h2>
@@ -348,7 +348,7 @@ stverify verify-dir /models/llama-3-70b-instruct /etc/stverify/signing.pub</code
 
             <h2>Project Links &amp; Resources</h2>
             <ul>
-                <li><strong>Unified Helm Stack (sovereign-ai-guard):</strong> <a href="https://github.com/foxhackerzdevs/sovereign-ai-guard" target="_blank" rel="noopener noreferrer">github.com/foxhackerzdevs/sovereign-ai-guard</a> (<a href="https://github.com/foxhackerzdevs/sovereign-ai-guard/releases/tag/v0.2.0" target="_blank" rel="noopener noreferrer">v0.2.0</a>)</li>
+                <li><strong>Unified Helm Stack (sovereign-ai-guard):</strong> <a href="https://github.com/foxhackerzdevs/sovereign-ai-guard" target="_blank" rel="noopener noreferrer">github.com/foxhackerzdevs/sovereign-ai-guard</a> (<a href="https://github.com/foxhackerzdevs/sovereign-ai-guard/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">v0.3.0</a>)</li>
                 <li><strong>Layer 4 Model Verifier (stverify):</strong> <a href="https://github.com/foxhackerzdevs/stverify" target="_blank" rel="noopener noreferrer">github.com/foxhackerzdevs/stverify</a></li>
                 <li><strong>Layer 3 Fabric Guard (enclave-xdp):</strong> <a href="https://github.com/foxhackerzdevs/enclave-xdp" target="_blank" rel="noopener noreferrer">github.com/foxhackerzdevs/enclave-xdp</a> (<a href="https://pkg.go.dev/github.com/foxhackerzdevs/enclave-xdp" target="_blank" rel="noopener noreferrer">pkg.go.dev</a>)</li>
                 <li><strong>Layer 1/2 Hardware Attestation (spdm-attest):</strong> <a href="https://github.com/foxhackerzdevs/spdm-attest" target="_blank" rel="noopener noreferrer">github.com/foxhackerzdevs/spdm-attest</a></li>
