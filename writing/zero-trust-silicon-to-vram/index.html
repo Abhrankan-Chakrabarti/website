@@ -8,6 +8,164 @@
     <meta name="description" content="A comprehensive security architecture for multi-tenant sovereign AI factories: SPDM silicon attestation, NVLink line-rate encryption, fabric telemetry, and pre-load model verification with stverify.">
     <title>Zero-Trust Silicon to VRAM: Securing Multi-Tenant Sovereign AI Factories · Abhrankan</title>
     <link rel="stylesheet" href="../../style.css">
+    <style>
+        .zt-viz {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.15rem;
+            margin: 1.75rem 0;
+        }
+        .zt-viz-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .zt-viz-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin: 0;
+        }
+        .zt-mode-toggle {
+            display: inline-flex;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+            background: var(--bg);
+        }
+        .zt-mode-btn {
+            background: transparent;
+            color: var(--dim);
+            border: 0;
+            padding: 0.3rem 0.7rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.15s, color 0.15s;
+        }
+        .zt-mode-btn[aria-pressed="true"][data-mode="normal"] {
+            background: rgba(35, 134, 54, 0.25);
+            color: #7ee787;
+            font-weight: 600;
+        }
+        .zt-mode-btn[aria-pressed="true"][data-mode="attack"] {
+            background: rgba(248, 81, 73, 0.2);
+            color: #ff7b72;
+            font-weight: 600;
+        }
+        .zt-layers {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 600px) {
+            .zt-layers {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .zt-layer-btn {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.6rem 0.55rem;
+            text-align: left;
+            cursor: pointer;
+            color: var(--text);
+            font-family: inherit;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .zt-layer-btn:hover {
+            border-color: var(--link);
+        }
+        .zt-layer-btn[aria-selected="true"] {
+            border-color: var(--link);
+            background: rgba(88, 166, 255, 0.08);
+        }
+        .zt-layer-tag {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--dim);
+            margin-bottom: 0.2rem;
+        }
+        .zt-layer-name {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--heading);
+        }
+        .zt-detail {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.95rem;
+        }
+        .zt-detail-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+        }
+        .zt-detail-heading {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--heading);
+            margin: 0;
+        }
+        .zt-verdict {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .zt-verdict.ok {
+            background: rgba(35, 134, 54, 0.2);
+            color: #7ee787;
+            border: 1px solid rgba(35, 134, 54, 0.45);
+        }
+        .zt-verdict.block {
+            background: rgba(248, 81, 73, 0.18);
+            color: #ff7b72;
+            border: 1px solid rgba(248, 81, 73, 0.45);
+        }
+        .zt-detail-desc {
+            font-size: 0.88rem;
+            color: var(--text);
+            margin: 0 0 0.7rem;
+        }
+        .zt-telemetry {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 0.65rem 0.75rem;
+            margin: 0 0 0.7rem;
+            overflow-x: auto;
+            white-space: pre;
+            color: #a5d6ff;
+        }
+        .zt-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--dim);
+        }
+    </style>
 </head>
 <body>
     <header class="site-header">
@@ -45,6 +203,46 @@
             <p>
                 Securing a modern multi-tenant AI factory requires a four-layer cryptographic defense-in-depth architecture—spanning from fused silicon keys up to pre-load model artifact verification.
             </p>
+
+            <section class="zt-viz" aria-label="Interactive Four-Layer Zero-Trust Architecture Visualizer">
+                <div class="zt-viz-header">
+                    <h2 class="zt-viz-title">Interactive 4-Layer Enforcement Pipeline</h2>
+                    <div class="zt-mode-toggle" role="group" aria-label="Simulation mode">
+                        <button type="button" class="zt-mode-btn" data-mode="normal" aria-pressed="true">Normal Boot</button>
+                        <button type="button" class="zt-mode-btn" data-mode="attack" aria-pressed="false">Simulate Threat</button>
+                    </div>
+                </div>
+                <div class="zt-layers" role="tablist" aria-label="Zero-trust security layers">
+                    <button type="button" class="zt-layer-btn" role="tab" data-layer="l1" aria-selected="true">
+                        <span class="zt-layer-tag">Layer 1 / 2</span>
+                        <span class="zt-layer-name">spdm-attest</span>
+                    </button>
+                    <button type="button" class="zt-layer-btn" role="tab" data-layer="l3" aria-selected="false">
+                        <span class="zt-layer-tag">Layer 3</span>
+                        <span class="zt-layer-name">enclave-xdp</span>
+                    </button>
+                    <button type="button" class="zt-layer-btn" role="tab" data-layer="l4" aria-selected="false">
+                        <span class="zt-layer-tag">Layer 4</span>
+                        <span class="zt-layer-name">stverify</span>
+                    </button>
+                    <button type="button" class="zt-layer-btn" role="tab" data-layer="k8s" aria-selected="false">
+                        <span class="zt-layer-tag">Helm v3</span>
+                        <span class="zt-layer-name">sovereign-ai-guard</span>
+                    </button>
+                </div>
+                <div class="zt-detail" role="tabpanel">
+                    <div class="zt-detail-top">
+                        <h3 class="zt-detail-heading" id="zt-heading"></h3>
+                        <span class="zt-verdict ok" id="zt-verdict"></span>
+                    </div>
+                    <p class="zt-detail-desc" id="zt-desc"></p>
+                    <pre class="zt-telemetry" id="zt-telemetry"></pre>
+                    <div class="zt-detail-meta">
+                        <span id="zt-perf"></span>
+                        <a id="zt-link" href="#" target="_blank" rel="noopener noreferrer">View Repository &rarr;</a>
+                    </div>
+                </div>
+            </section>
 
             <h2>The Multi-Tenant AI Factory Threat Model</h2>
             <p>
@@ -165,5 +363,127 @@ stverify verify-dir /models/llama-3-70b-instruct /etc/stverify/signing.pub</code
     <footer>
         <p>&copy; 2026 Abhrankan Chakrabarti</p>
     </footer>
+
+    <script>
+        (function () {
+            const DATA = {
+                l1: {
+                    heading: "Layer 1 & 2: Silicon RoT & PCIe SPDM 1.2/1.3 Attestation",
+                    repo: "https://github.com/foxhackerzdevs/spdm-attest",
+                    perf: "Criterion: 761.45 ns SPDM parse · 6.18 ms full P-384 + DICE verify",
+                    normal: {
+                        verdict: "ATTESTATION PASSED (EXIT 0)",
+                        ok: true,
+                        desc: "GPU DICE certificate chain validates up to Manufacturer Root CA. Fresh 32-byte nonce and 4 firmware/VBIOS PCR blocks match golden manifest; KMS releases volume key.",
+                        log: "SPDM Version : 0x12 (ECDSA-NIST-P384)\nCert Chain   : VALID (Leaf -> Root CA)\nReplay Nonce : MATCH\nMeasurements : [ROM: OK] [Microcode: OK] [PCIe-CC: OK] [VBIOS: OK]"
+                    },
+                    attack: {
+                        verdict: "KMS KEY RELEASE BLOCKED (EXIT 1)",
+                        ok: false,
+                        desc: "Simulated attack: Host attempts to boot with downgraded VBIOS or replayed quote. spdm-attest rejects the quote before KMS unwraps any tenant decryption keys.",
+                        log: "[FAIL] MeasurementIntegrityFailure: [Block 4] VBIOS Firmware MISMATCH\n  Actual  : 99a4...e810 (downgraded / unsigned)\n  Expected: 700d...40f5 (golden_h100.json)\nAction: Aborting KMS key release."
+                    }
+                },
+                l3: {
+                    heading: "Layer 3: Driver-Level eBPF/XDP Fabric & RoCEv2 Guard",
+                    repo: "https://github.com/foxhackerzdevs/enclave-xdp",
+                    perf: "Go Bench: 16.61 ns/op RoCEv2 BTH opcode check · Kernel BPF_MAP_TYPE_LPM_TRIE",
+                    normal: {
+                        verdict: "XDP_PASS (LINE-RATE FABRIC)",
+                        ok: true,
+                        desc: "East-west RoCEv2 (UDP/4791) tensor traffic originates from allowlisted cluster subnet. Kernel XDP returns XDP_PASS at driver level with zero userspace copy.",
+                        log: "NIC Hook     : enclave_xdp_guard (XDP_DRV)\nFlow         : 10.24.1.12:45000 -> 10.24.1.18:4791 (RoCEv2 BTH 0x0A)\nLPM Trie     : 10.24.0.0/16 -> TRUSTED\nVerdict      : XDP_PASS (0 ringbuf alerts)"
+                    },
+                    attack: {
+                        verdict: "XDP_DROP (ALERT STREAMED)",
+                        ok: false,
+                        desc: "Simulated attack: Compromised inference pod attempts external model exfiltration or cross-tenant RDMA Write. Dropped at NIC driver before hitting kernel TCP/IP stack.",
+                        log: "{\"severity\":\"HIGH\",\"type\":\"ROCEV2_UNAUTHORIZED_RDMA_OPCODE\",\n \"action\":\"XDP_DROP\",\"src_ip\":\"198.51.100.42\",\"dst_ip\":\"10.24.1.18\",\n \"dst_port\":4791,\"roce_opcode\":\"RC_RDMA_WRITE_ONLY (0x0a)\"}"
+                    }
+                },
+                l4: {
+                    heading: "Layer 4: Parallel .safetensors Pre-Load Artifact Gate",
+                    repo: "https://github.com/foxhackerzdevs/stverify",
+                    perf: "Criterion: 2.00 GiB/s parallel verify (Rayon) · ~1.5 MB FROM scratch",
+                    normal: {
+                        verdict: "VERIFIED ALL SHARDS (EXIT 0)",
+                        ok: true,
+                        desc: "Ed25519 signature over canonical manifest verified. Rayon streams all .safetensors shards in 64 KB buffers across CPU cores; vLLM mounts weights read-only into VRAM.",
+                        log: "Manifest Sig : Ed25519 VALID (UID 65532 FROM scratch gate)\nFraming Check: 8-byte LE header <= 100 MB cap OK\n[OK] VERIFIED ALL 30 SHARDS IN /models/llama-3-70b-instruct/ (2.00 GiB/s)"
+                    },
+                    attack: {
+                        verdict: "POD STARTUP ABORTED (EXIT 2)",
+                        ok: false,
+                        desc: "Simulated attack: Supply-chain tampering modifies 1 byte in shard 14 or injects an unmanifested rogue file. InitContainer exits 2; GPU VRAM is never allocated.",
+                        log: "[FAIL] SHARD MISMATCH IN /models/llama-3-70b-instruct:\n  model-00014-of-00030.safetensors: SHA-256 digest mismatch\nAction: InitContainer stverify-gate exited 2. vLLM blocked."
+                    }
+                },
+                k8s: {
+                    heading: "Unified Deployment: sovereign-ai-guard Helm v3 Stack",
+                    repo: "https://github.com/foxhackerzdevs/sovereign-ai-guard",
+                    perf: "OCI Chart: oci://ghcr.io/foxhackerzdevs/sovereign-ai-guard:0.1.0",
+                    normal: {
+                        verdict: "POD READY (ALL 4 LAYERS ENFORCED)",
+                        ok: true,
+                        desc: "Sequential initContainers gate boot (spdm-attest -> stverify) while enclave-xdp runs continuously on every GPU node, exporting Prometheus metrics on :9090.",
+                        log: "1. DaemonSet     : enclave-xdp (Running on eth0, :9090/metrics)\n2. InitContainer : spdm-attest-gate  -> Completed (Exit 0)\n3. InitContainer : stverify-gate     -> Completed (Exit 0)\n4. Container     : vllm-inference    -> Running (4x NVIDIA GPU)"
+                    },
+                    attack: {
+                        verdict: "INIT:ERROR (ZERO-TRUST FAIL-CLOSED)",
+                        ok: false,
+                        desc: "Fail-closed enforcement: If any hardware quote, cert chain, or tensor shard fails verification, Kubernetes holds the Pod in Init:Error and never schedules GPU inference.",
+                        log: "1. DaemonSet     : enclave-xdp       -> Dropping rogue egress (XDP_DROP)\n2. InitContainer : spdm-attest-gate  -> Completed (Exit 0)\n3. InitContainer : stverify-gate     -> Error (Exit 2)\n4. Container     : vllm-inference    -> PodInitializing (BLOCKED)"
+                    }
+                }
+            };
+
+            let currentLayer = "l1";
+            let currentMode = "normal";
+
+            const layerBtns = document.querySelectorAll(".zt-layer-btn");
+            const modeBtns = document.querySelectorAll(".zt-mode-btn");
+            const elHeading = document.getElementById("zt-heading");
+            const elVerdict = document.getElementById("zt-verdict");
+            const elDesc = document.getElementById("zt-desc");
+            const elTelemetry = document.getElementById("zt-telemetry");
+            const elPerf = document.getElementById("zt-perf");
+            const elLink = document.getElementById("zt-link");
+
+            function render() {
+                const layer = DATA[currentLayer];
+                const state = layer[currentMode];
+                elHeading.textContent = layer.heading;
+                elVerdict.textContent = state.verdict;
+                elVerdict.className = "zt-verdict " + (state.ok ? "ok" : "block");
+                elDesc.textContent = state.desc;
+                elTelemetry.textContent = state.log;
+                elPerf.textContent = layer.perf;
+                elLink.href = layer.repo;
+
+                layerBtns.forEach(function (b) {
+                    b.setAttribute("aria-selected", b.dataset.layer === currentLayer ? "true" : "false");
+                });
+                modeBtns.forEach(function (b) {
+                    b.setAttribute("aria-pressed", b.dataset.mode === currentMode ? "true" : "false");
+                });
+            }
+
+            layerBtns.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    currentLayer = btn.dataset.layer;
+                    render();
+                });
+            });
+
+            modeBtns.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    currentMode = btn.dataset.mode;
+                    render();
+                });
+            });
+
+            render();
+        })();
+    </script>
 </body>
 </html>
