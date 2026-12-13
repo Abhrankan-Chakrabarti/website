@@ -1,5 +1,25 @@
 # Releases
 
+### [v0.18.0] — 2026-12-13
+
+**FactorDB Research Workspaces, Zero-Trust Lab Demonstrations, and Expanded Release Documentation.**
+
+#### Added
+- Updated the crypto-lab project showcase for v0.23.0, including its FactorDB knowledge graph, research workspaces, and public workspace links.
+- Expanded the Lab page to introduce persistent FactorDB records and link directly to GNFS, ECM, and RSA workspaces, the knowledge map, exploration paths, and contextual recommendations.
+- Added the live Sovereign AI Zero-Trust demonstration to the Lab and published the companion architecture article and interactive four-layer visualizer.
+- Added local and live Playwright test coverage and GitHub Actions workflows for the website and Lab.
+
+#### Updated
+- Refreshed `API.md` with the current crypto-lab v0.23.0 API and the complete 109-route metadata registry.
+- Updated the Chamber report to distinguish its original crypto-lab v0.8.0 implementation from the current service.
+- Added crypto-lab v0.18.0–v0.23.0 release history to `RELEASES.md` and preserved the generated API, Chamber, and Releases pages.
+- Updated the Projects and Now pages with the current crypto-lab capabilities and release information.
+
+#### Verification
+- Local and live Playwright test matrices pass.
+- The crypto-lab API metadata and documentation agree on all 109 route declarations.
+
 ### [crypto-lab v0.23.0] — 2026-12-11
 
 **Phase 9.1 Research Workspaces.**
