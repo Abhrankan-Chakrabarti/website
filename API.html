@@ -10,8 +10,8 @@
 <meta name="generator" content="Jekyll v3.10.0" />
 <meta property="og:title" content="API contracts: lab-api and crypto-lab" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Personal engineering portfolio, technical writing on mathematics &amp; cryptography, and interactive Lab API frontend for Abhrankan Chakrabarti." />
-<meta property="og:description" content="Personal engineering portfolio, technical writing on mathematics &amp; cryptography, and interactive Lab API frontend for Abhrankan Chakrabarti." />
+<meta name="description" content="Personal website of Abhrankan Chakrabarti — cybersecurity, mathematics, software engineering, projects, and writing." />
+<meta property="og:description" content="Personal website of Abhrankan Chakrabarti — cybersecurity, mathematics, software engineering, projects, and writing." />
 <link rel="canonical" href="https://abhrankan.duckdns.org/API.html" />
 <meta property="og:url" content="https://abhrankan.duckdns.org/API.html" />
 <meta property="og:site_name" content="website" />
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary" />
 <meta property="twitter:title" content="API contracts: lab-api and crypto-lab" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Personal engineering portfolio, technical writing on mathematics &amp; cryptography, and interactive Lab API frontend for Abhrankan Chakrabarti.","headline":"API contracts: lab-api and crypto-lab","url":"https://abhrankan.duckdns.org/API.html"}</script>
+{"@context":"https://schema.org","@type":"WebPage","description":"Personal website of Abhrankan Chakrabarti — cybersecurity, mathematics, software engineering, projects, and writing.","headline":"API contracts: lab-api and crypto-lab","url":"https://abhrankan.duckdns.org/API.html"}</script>
 <!-- End Jekyll SEO tag -->
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Ctext x='16' y='22' font-family='system-ui' font-size='16' font-weight='700' text-anchor='middle' fill='%23238636'%3EA%3C/text%3E%3C/svg%3E">
@@ -69,7 +69,7 @@
   <li>the core <code class="language-plaintext highlighter-rouge">/api/*</code> service provides health, application metadata, read-only mathematical calculations, and an authenticated system snapshot; it does not use a database</li>
   <li>the separate <code class="language-plaintext highlighter-rouge">/school/*</code> surface contains a public static UI and a read-only SQLite API configured by <code class="language-plaintext highlighter-rouge">SCHOOL_DB_PATH</code></li>
   <li>the public School UI and exact <code class="language-plaintext highlighter-rouge">/school/api/health</code> route are not authenticated; the remaining <code class="language-plaintext highlighter-rouge">/school/api/</code> routes are protected by Nginx HTTP Basic Authentication</li>
-  <li><code class="language-plaintext highlighter-rouge">crypto-lab</code> under <code class="language-plaintext highlighter-rouge">/crypto-api/*</code> is a separate Rust/Axum process for cryptographic demonstrations, number-theory tooling, and the persistent FactorDB learning platform; it does not store production secrets or replace a KMS</li>
+  <li><code class="language-plaintext highlighter-rouge">crypto-lab</code> under <code class="language-plaintext highlighter-rouge">/crypto-api/*</code> is a separate process for hash/HMAC demos only; it does not store keys or replace a KMS</li>
 </ul>
 
 <h2 id="service-architecture">Service architecture</h2>
@@ -1017,9 +1017,9 @@ and protects hash/HMAC operations with HTTP Basic Authentication.</p>
 
 <h3 id="purpose-and-non-goals">Purpose and non-goals</h3>
 
-<p><strong>Purpose:</strong> self-hosted service for SHA-2 hashing, HMAC generate/verify,
-number-theoretic / elliptic curve cryptography exploration (FoxMath algorithms),
-and the FactorDB knowledge graph and learning platform.</p>
+<p><strong>Purpose:</strong> small, self-hosted service for SHA-2 hashing, HMAC generate/verify,
+and number-theoretic / elliptic curve cryptography exploration (FoxMath algorithms)
+for learning and lab experiments.</p>
 
 <p><strong>Non-goals (intentionally unsupported):</strong></p>
 
@@ -1180,6 +1180,38 @@ http://127.0.0.1:8089/v1/hmac/verify
       <td>None</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/fermat</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET (WS) /crypto-api/v1/math/chamber/ws</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/mersenne</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/perfect</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/pm1</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/ecm</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/dixon</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/qs</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">POST /crypto-api/v1/hash</code></td>
       <td>Nginx Basic Auth</td>
     </tr>
@@ -1251,7 +1283,7 @@ http://127.0.0.1:8089/v1/hmac/verify
     </tr>
     <tr>
       <td><strong>Solovay–Strassen</strong></td>
-      <td>Probabilistic primality test verifying Euler’s criterion $a^{(n-1)/2} \equiv (a/n) \pmod n$ with error bound $\le 2^{-\text{rounds}}$.</td>
+      <td>Probabilistic primality test verifying Euler's criterion $a^{(n-1)/2} \equiv (a/n) \pmod n$ with error bound $\le 2^{-\text{rounds}}$.</td>
     </tr>
     <tr>
       <td><strong>SqrtMod</strong></td>
@@ -1303,97 +1335,46 @@ http://127.0.0.1:8089/v1/hmac/verify
     </tr>
     <tr>
       <td><strong>DH Derive</strong></td>
-      <td>Derives shared secret $S \equiv B^a \pmod p$ from peer’s public key $B$.</td>
+      <td>Derives shared secret $S \equiv B^a \pmod p$ from peer's public key $B$.</td>
     </tr>
     <tr>
       <td><strong>DH Crack</strong></td>
       <td>Recovers private exponent $a$ via Baby-step Giant-step discrete logarithm solver.</td>
     </tr>
     <tr>
-      <td><strong>Fermat Factorization</strong></td>
-      <td>Fermat’s difference of squares factorization ($n = x^2 - y^2$) with Legendre quadratic residue sieve.</td>
-    </tr>
-    <tr>
       <td><strong>Chamber WebSocket</strong></td>
-      <td>Real-time WebSocket streaming endpoint for step-by-step visual factorization (“The Chamber of Primes”).</td>
+      <td>Real-time WebSocket streaming endpoint for step-by-step visual factorization (&ldquo;The Chamber of Primes&rdquo;).</td>
     </tr>
     <tr>
       <td><strong>Mersenne Primality</strong></td>
-      <td>Deterministic Lucas–Lehmer primality test for Mersenne numbers M<sub>p</sub> = 2<sup>p</sup> − 1 (2 ≤ p ≤ 5000) and Euclid–Euler even perfect numbers. Also enumerates known Mersenne primes via <code class="language-plaintext highlighter-rouge">?limit=...</code>.</td>
+      <td>Deterministic Lucas&ndash;Lehmer primality test for Mersenne numbers M<sub>p</sub> = 2<sup>p</sup> &minus; 1 (2 &le; p &le; 5000) and Euclid&ndash;Euler even perfect numbers. Also enumerates known Mersenne primes via <code class="language-plaintext highlighter-rouge">?limit=...</code>.</td>
     </tr>
     <tr>
       <td><strong>Perfect Numbers</strong></td>
-      <td>Euclid–Euler even perfect number verification (σ(n) = 2n) or generation for prime exponent p (2<sup>p−1</sup>(2<sup>p</sup> − 1)).</td>
+      <td>Euclid&ndash;Euler even perfect number verification (&sigma;(n) = 2n) or generation for prime exponent p (2<sup>p&minus;1</sup>(2<sup>p</sup> &minus; 1)).</td>
     </tr>
     <tr>
-      <td><strong>Pollard’s p − 1</strong></td>
-      <td>Two-stage Pollard’s $p-1$ algorithm ($B_1, B_2$) for composite integers with smooth prime factors.</td>
+      <td><strong>Pollard's p &minus; 1</strong></td>
+      <td>Two-stage Pollard's $p-1$ algorithm ($B_1, B_2$) for composite integers with smooth prime factors.</td>
     </tr>
     <tr>
       <td><strong>Lenstra ECM</strong></td>
       <td>Two-stage Lenstra elliptic curve factorization ($B_1, B_2$) with random Weierstrass curves.</td>
     </tr>
     <tr>
-      <td><strong>Dixon’s Factorization</strong></td>
-      <td>Dixon’s random squares integer factorization ($B$-smooth quadratic residues with $\mathbb{F}_2$ Gaussian elimination).</td>
+      <td><strong>Dixon's Factorization</strong></td>
+      <td>Dixon's random squares integer factorization ($B$-smooth quadratic residues with $\mathbb{F}_2$ Gaussian elimination).</td>
     </tr>
     <tr>
       <td><strong>Quadratic Sieve (QS)</strong></td>
       <td>Quadratic Sieve integer factorization over polynomial sieve array and $\mathbb{F}_2$ Gaussian elimination.</td>
     </tr>
     <tr>
-      <td><strong>Shanks’s SQUFOF</strong></td>
-      <td>Shanks’s square forms integer factorization ($O(n^{1/4})$ infrastructure reduction).</td>
-    </tr>
-    <tr>
-      <td><strong>FactorDB</strong></td>
-      <td>Persistent factorization records, status/history lookup, discovery analytics, collections, topics, timelines, comparisons, missions, paths, knowledge map, recommendations, and research workspaces.</td>
+      <td><strong>Shanks's SQUFOF</strong></td>
+      <td>Shanks's square forms integer factorization ($O(n^{1/4})$ infrastructure reduction).</td>
     </tr>
   </tbody>
 </table>
-
-<h3 id="factordb-routes">FactorDB routes</h3>
-
-<p>Public JSON read routes:</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET /crypto-api/v1/factordb/lookup?n=&lt;integer&gt;
-GET /crypto-api/v1/factordb/status?n=&lt;integer&gt;
-GET /crypto-api/v1/factordb/history?n=&lt;integer&gt;
-GET /crypto-api/v1/factordb/stats
-GET /crypto-api/v1/factordb/recent
-GET /crypto-api/v1/factordb/methods
-GET /crypto-api/v1/factordb/completions
-GET /crypto-api/v1/factordb/dashboard
-</code></pre></div></div>
-
-<p>FactorDB submission and server-side improvement remain protected by Nginx Basic Auth:</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>POST /crypto-api/v1/factordb/submit
-POST /crypto-api/v1/factordb/improve
-</code></pre></div></div>
-
-<p>Public server-rendered FactorDB routes:</p>
-
-<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/crypto-api/factordb
-/crypto-api/factordb/dashboard
-/crypto-api/factordb/highlights
-/crypto-api/factordb/collections
-/crypto-api/factordb/topics
-/crypto-api/factordb/workspaces
-/crypto-api/factordb/workspaces/gnfs
-/crypto-api/factordb/workspaces/ecm
-/crypto-api/factordb/workspaces/rsa
-/crypto-api/factordb/learn
-/crypto-api/factordb/learn/advanced
-/crypto-api/factordb/timeline
-/crypto-api/factordb/compare
-/crypto-api/factordb/missions
-/crypto-api/factordb/paths
-/crypto-api/factordb/map
-/crypto-api/factordb/explore/which-algorithm
-/crypto-api/factordb/explore/recommend
-/crypto-api/factordb/guides
-</code></pre></div></div>
 
 <h3 id="application-information">Application information</h3>
 
@@ -1403,7 +1384,7 @@ POST /crypto-api/v1/factordb/improve
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"service"</span><span class="p">:</span><span class="w"> </span><span class="s2">"crypto-lab"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.23.0"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.14.0"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"endpoints"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
     </span><span class="s2">"GET /health"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /v1/info"</span><span class="p">,</span><span class="w">
@@ -1474,46 +1455,7 @@ POST /crypto-api/v1/factordb/improve
     </span><span class="s2">"GET /v1/math/qs"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"POST /v1/math/qs"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /v1/math/squfof"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"POST /v1/math/squfof"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /v1/factordb/lookup"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /v1/factordb/status"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /v1/factordb/history"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /v1/factordb/stats"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /v1/factordb/recent"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /v1/factordb/methods"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /v1/factordb/completions"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /v1/factordb/dashboard"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/dashboard"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/highlights"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/recent"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/partially-factored"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/completions"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/largest"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/random"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/methods"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/collections"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/collections/:slug"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/workspaces"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/workspaces/:slug"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/topics"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/topics/:slug"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/learn"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/learn/advanced"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/timeline"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/compare"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/explore/which-algorithm"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/explore/recommend"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/guides"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/guides/:slug"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/missions"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/paths"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/map"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/method/:method"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/history/:n"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"GET /factordb/:n"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"POST /v1/factordb/submit"</span><span class="p">,</span><span class="w">
-    </span><span class="s2">"POST /v1/factordb/improve"</span><span class="w">
+    </span><span class="s2">"POST /v1/math/squfof"</span><span class="w">
   </span><span class="p">],</span><span class="w">
   </span><span class="nl">"build_profile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"release"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"environment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"production"</span><span class="w">
@@ -1592,7 +1534,7 @@ POST /crypto-api/v1/factordb/improve
     <ul>
       <li><code class="language-plaintext highlighter-rouge">a</code> (integer): Echo of input $a$.</li>
       <li><code class="language-plaintext highlighter-rouge">n</code> (integer): Echo of modulus $n$.</li>
-      <li><code class="language-plaintext highlighter-rouge">value</code> (integer): Jacobi symbol $(a/n) \in {1, -1, 0}$ ($1$ indicates quadratic residue or pseudo-residue, $-1$ quadratic non-residue, $0$ indicates $\gcd(a, n) &gt; 1$). Note: $(a/1) = 1$ for all $a$.</li>
+      <li><code class="language-plaintext highlighter-rouge">value</code> (integer): Jacobi symbol $(a/n) \in \{1, -1, 0\}$ ($1$ indicates quadratic residue or pseudo-residue, $-1$ quadratic non-residue, $0$ indicates $\gcd(a, n) > 1$). Note: $(a/1) = 1$ for all $a$.</li>
     </ul>
   </li>
   <li><strong>Errors</strong>: <code class="language-plaintext highlighter-rouge">400 Bad Request</code> if $n &lt; 1$, $n$ is even, or inputs are not valid 64-bit integers.</li>
@@ -1614,9 +1556,9 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"a"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="nl">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="solovaystrassen-primality-test">Solovay–Strassen primality test</h4>
+<h4 id="solovay-strassen-primality-test">Solovay–Strassen primality test</h4>
 
-<p>Probabilistic primality test verifying Euler’s criterion $a^{(n-1)/2} \equiv (a/n) \pmod n$ for $k$ random bases $a$:</p>
+<p>Probabilistic primality test verifying Euler's criterion $a^{(n-1)/2} \equiv (a/n) \pmod n$ for $k$ random bases $a$:</p>
 
 <ul>
   <li><strong>Methods</strong>: <code class="language-plaintext highlighter-rouge">GET /crypto-api/v1/math/solovay?n={n}&amp;rounds={k}&amp;seed={s}</code> or <code class="language-plaintext highlighter-rouge">POST /crypto-api/v1/math/solovay</code></li>
@@ -1662,7 +1604,7 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"a"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="nl">"roots"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">]}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="prime-factorization-pollards-rho">Prime factorization (Pollard’s $\rho$)</h4>
+<h4 id="prime-factorization-pollards-rho">Prime factorization (Pollard's $\rho$)</h4>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/factor?n=360"</span>
 </code></pre></div></div>
@@ -1670,7 +1612,7 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">360</span><span class="p">,</span><span class="w"> </span><span class="nl">"factors"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nl">"prime"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"power"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nl">"prime"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nl">"power"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="nl">"prime"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nl">"power"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">}],</span><span class="w"> </span><span class="nl">"prime_factors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">],</span><span class="w"> </span><span class="nl">"expression"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2^3 * 3^2 * 5"</span><span class="p">,</span><span class="w"> </span><span class="nl">"is_prime"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="eulers-totient--carmichael-function">Euler’s totient &amp; Carmichael function</h4>
+<h4 id="eulers-totient-carmichael-function">Euler's totient &amp; Carmichael function</h4>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/totient?n=360"</span>
 </code></pre></div></div>
@@ -1678,7 +1620,7 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">360</span><span class="p">,</span><span class="w"> </span><span class="nl">"phi"</span><span class="p">:</span><span class="w"> </span><span class="mi">96</span><span class="p">,</span><span class="w"> </span><span class="nl">"lambda"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="nl">"is_cyclic"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="multiplicative-order--primitive-roots">Multiplicative order &amp; primitive roots</h4>
+<h4 id="multiplicative-order-primitive-roots">Multiplicative order &amp; primitive roots</h4>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/order?a=3&amp;m=7"</span>
 </code></pre></div></div>
@@ -1694,7 +1636,7 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"g"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nl">"h"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nl">"order"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="classical-arithmetic-functions-möbius-divisor-sum-divisor-count">Classical arithmetic functions (Möbius, divisor sum, divisor count)</h4>
+<h4 id="classical-arithmetic-functions">Classical arithmetic functions</h4>
 
 <p>Unified arithmetic suite (evaluates $\mu(n)$, $\sigma_k(n)$, and $\tau(n)$ in one request via a single factorization):</p>
 
@@ -1758,30 +1700,19 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mixed"</span><span class="p">,</span><span class="w"> </span><span class="nl">"seed"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="nl">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nl">"problems"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nl">"topic"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sqrtmod"</span><span class="p">,</span><span class="w"> </span><span class="nl">"question"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Smaller positive root of x² ≡ 12 (mod 13)"</span><span class="p">,</span><span class="w"> </span><span class="nl">"answer"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">}]}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="textbook-rsa-key-generation-v1mathrsakeygen">Textbook RSA key generation (<code class="language-plaintext highlighter-rouge">/v1/math/rsa/keygen</code>)</h4>
+<h4 id="rsa-keygen">Textbook RSA key generation</h4>
 
-<p>Generates a public/private keypair $(p, q, n, e, d, \phi, \lambda, d_p, d_q, q_{\text{inv}})$ with configurable modulus bit length ($8 \le \text{bits} \le 62$, default <code class="language-plaintext highlighter-rouge">32</code>).</p>
+<p>Generates a public/private keypair $(p, q, n, e, d, \phi, \lambda, d_p, d_q, q_{\text{inv}})$ with configurable bit length ($8 \le \text{bits} \le 62$, default 32):</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/keygen?bits=32&amp;seed=42"</span>
 </code></pre></div></div>
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">60169</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"q"</span><span class="p">:</span><span class="w"> </span><span class="mi">54979</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">3307991451</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"e"</span><span class="p">:</span><span class="w"> </span><span class="mi">65537</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"d"</span><span class="p">:</span><span class="w"> </span><span class="mi">100729793</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"phi"</span><span class="p">:</span><span class="w"> </span><span class="mi">3307876304</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"lambda"</span><span class="p">:</span><span class="w"> </span><span class="mi">1653938152</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"dp"</span><span class="p">:</span><span class="w"> </span><span class="mi">48113</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"dq"</span><span class="p">:</span><span class="w"> </span><span class="mi">32805</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"qinv"</span><span class="p">:</span><span class="w"> </span><span class="mi">53066</span><span class="w">
-</span><span class="p">}</span><span class="w">
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">60169</span><span class="p">,</span><span class="w"> </span><span class="nl">"q"</span><span class="p">:</span><span class="w"> </span><span class="mi">54979</span><span class="p">,</span><span class="w"> </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">3307991451</span><span class="p">,</span><span class="w"> </span><span class="nl">"e"</span><span class="p">:</span><span class="w"> </span><span class="mi">65537</span><span class="p">,</span><span class="w"> </span><span class="nl">"d"</span><span class="p">:</span><span class="w"> </span><span class="mi">100729793</span><span class="p">,</span><span class="w"> </span><span class="nl">"phi"</span><span class="p">:</span><span class="w"> </span><span class="mi">3307876304</span><span class="p">,</span><span class="w"> </span><span class="nl">"lambda"</span><span class="p">:</span><span class="w"> </span><span class="mi">1653938152</span><span class="p">,</span><span class="w"> </span><span class="nl">"dp"</span><span class="p">:</span><span class="w"> </span><span class="mi">48113</span><span class="p">,</span><span class="w"> </span><span class="nl">"dq"</span><span class="p">:</span><span class="w"> </span><span class="mi">32805</span><span class="p">,</span><span class="w"> </span><span class="nl">"qinv"</span><span class="p">:</span><span class="w"> </span><span class="mi">53066</span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="textbook-rsa-encryption-v1mathrsaencrypt">Textbook RSA encryption (<code class="language-plaintext highlighter-rouge">/v1/math/rsa/encrypt</code>)</h4>
+<h4 id="rsa-encrypt">Textbook RSA encryption</h4>
 
-<p>Encrypts integer plaintext $m$ under public key $(e, n)$ via $c \equiv m^e \pmod n$. Validates $0 \le m &lt; n$.</p>
+<p>Encrypts integer plaintext $m$ under public key $(e, n)$ via $c \equiv m^e \pmod n$:</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/encrypt?m=42&amp;e=65537&amp;n=3233"</span>
 </code></pre></div></div>
@@ -1789,9 +1720,9 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"m"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="nl">"e"</span><span class="p">:</span><span class="w"> </span><span class="mi">65537</span><span class="p">,</span><span class="w"> </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">3233</span><span class="p">,</span><span class="w"> </span><span class="nl">"c"</span><span class="p">:</span><span class="w"> </span><span class="mi">2557</span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="textbook-rsa-decryption-v1mathrsadecrypt">Textbook RSA decryption (<code class="language-plaintext highlighter-rouge">/v1/math/rsa/decrypt</code>)</h4>
+<h4 id="rsa-decrypt">Textbook RSA decryption</h4>
 
-<p>Decrypts ciphertext $c$ under private exponent $d$ via $m \equiv c^d \pmod n$. Supports Chinese Remainder Theorem (CRT) acceleration when prime factors $p$ and $q$ are supplied ($d_p \equiv d \pmod{p-1}$, $d_q \equiv d \pmod{q-1}$, $q_{\text{inv}} \equiv q^{-1} \pmod p$).</p>
+<p>Decrypts ciphertext $c$ under private exponent $d$ via $m \equiv c^d \pmod n$ with optional CRT speedup:</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/decrypt?c=2557&amp;d=2753&amp;n=3233&amp;p=61&amp;q=53"</span>
 </code></pre></div></div>
@@ -1799,29 +1730,19 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"c"</span><span class="p">:</span><span class="w"> </span><span class="mi">2557</span><span class="p">,</span><span class="w"> </span><span class="nl">"d"</span><span class="p">:</span><span class="w"> </span><span class="mi">2753</span><span class="p">,</span><span class="w"> </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">3233</span><span class="p">,</span><span class="w"> </span><span class="nl">"m"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="nl">"crt_used"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="rsa-modulus-factoring-attack-v1mathrsacrack">RSA modulus factoring attack (<code class="language-plaintext highlighter-rouge">/v1/math/rsa/crack</code>)</h4>
+<h4 id="rsa-crack">RSA modulus factoring attack</h4>
 
-<p>Demonstrates textbook RSA cryptanalysis by factoring modulus $n$ via Pollard $\rho$, deriving $\lambda(n) = \mathrm{lcm}(p-1, q-1)$ and private exponent $d \equiv e^{-1} \pmod{\lambda(n)}$, and decrypting ciphertext $c$ if provided.</p>
+<p>Factors modulus $n$ via Pollard $\rho$, derives private key $d$, and decrypts ciphertext $c$:</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/crack?n=3233&amp;e=17&amp;c=2557"</span>
 </code></pre></div></div>
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">3233</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"e"</span><span class="p">:</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">61</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"q"</span><span class="p">:</span><span class="w"> </span><span class="mi">53</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"phi"</span><span class="p">:</span><span class="w"> </span><span class="mi">3120</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"lambda"</span><span class="p">:</span><span class="w"> </span><span class="mi">780</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"d"</span><span class="p">:</span><span class="w"> </span><span class="mi">2753</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"c"</span><span class="p">:</span><span class="w"> </span><span class="mi">2557</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"m"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="w">
-</span><span class="p">}</span><span class="w">
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">3233</span><span class="p">,</span><span class="w"> </span><span class="nl">"e"</span><span class="p">:</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">61</span><span class="p">,</span><span class="w"> </span><span class="nl">"q"</span><span class="p">:</span><span class="w"> </span><span class="mi">53</span><span class="p">,</span><span class="w"> </span><span class="nl">"phi"</span><span class="p">:</span><span class="w"> </span><span class="mi">3120</span><span class="p">,</span><span class="w"> </span><span class="nl">"lambda"</span><span class="p">:</span><span class="w"> </span><span class="mi">780</span><span class="p">,</span><span class="w"> </span><span class="nl">"d"</span><span class="p">:</span><span class="w"> </span><span class="mi">2753</span><span class="p">,</span><span class="w"> </span><span class="nl">"c"</span><span class="p">:</span><span class="w"> </span><span class="mi">2557</span><span class="p">,</span><span class="w"> </span><span class="nl">"m"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="diffiehellman-key-generation-v1mathdhkeygen">Diffie–Hellman key generation (<code class="language-plaintext highlighter-rouge">/v1/math/dh/keygen</code>)</h4>
+<h4 id="dh-keygen">Diffie–Hellman key generation</h4>
 
-<p>Generates a Diffie–Hellman keypair: private scalar $a \in [2, p-2]$ and public key $A \equiv g^a \pmod p$.</p>
+<p>Generates public key $A \equiv g^a \pmod p$ from private scalar $a$:</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/dh/keygen?p=23&amp;g=5&amp;private_key=6"</span>
 </code></pre></div></div>
@@ -1829,9 +1750,9 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="nl">"g"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nl">"private_key"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nl">"public_key"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="diffiehellman-shared-secret-derivation-v1mathdhderive">Diffie–Hellman shared secret derivation (<code class="language-plaintext highlighter-rouge">/v1/math/dh/derive</code>)</h4>
+<h4 id="dh-derive">Diffie–Hellman shared secret derivation</h4>
 
-<p>Derives shared secret $S \equiv B^a \pmod p$ given private scalar $a$ and peer’s public key $B$.</p>
+<p>Derives shared secret $S \equiv B^a \pmod p$:</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/dh/derive?private_key=6&amp;peer_public_key=19&amp;p=23"</span>
 </code></pre></div></div>
@@ -1839,9 +1760,9 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"private_key"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nl">"peer_public_key"</span><span class="p">:</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="nl">"shared_secret"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="diffiehellman-discrete-log-attack-v1mathdhcrack">Diffie–Hellman discrete log attack (<code class="language-plaintext highlighter-rouge">/v1/math/dh/crack</code>)</h4>
+<h4 id="dh-crack">Diffie–Hellman discrete log attack</h4>
 
-<p>Solves the discrete logarithm $g^a \equiv A \pmod p$ via Baby-step Giant-step in $O(\sqrt{p})$ time and space, recovering private key $a$.</p>
+<p>Solves discrete log $g^a \equiv A \pmod p$ via Baby-step Giant-step to recover private key $a$:</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/dh/crack?g=5&amp;public_key=8&amp;p=23"</span>
 </code></pre></div></div>
@@ -1849,307 +1770,99 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"g"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nl">"public_key"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="nl">"private_key"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
-<h4 id="fermats-difference-of-squares-factorization-v1mathfermat">Fermat’s difference of squares factorization (<code class="language-plaintext highlighter-rouge">/v1/math/fermat</code>)</h4>
+<h4 id="fermat">Fermat's difference of squares factorization</h4>
 
-<p>Factors an odd composite integer $n$ by searching for $x, y$ such that:</p>
-
-\[n = x^2 - y^2 = (x - y)(x + y)\]
-
-<p>Starting at $x = \lceil\sqrt{n}\rceil$, each iteration checks whether $r = x^2 - n$ is a quadratic residue across a 20-prime Legendre symbol sieve ($3, 5, 7, \dots, 73$), eliminating $&gt;99.999\%$ of non-squares in $O(1)$ table lookups before evaluating an exact integer square root.</p>
-
-<p>Parameters:</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">n</code> (string or integer, required): odd integer $\ge 3$.</li>
-  <li><code class="language-plaintext highlighter-rouge">max_steps</code> (integer, optional, default: 1000): upper bound on search iterations.</li>
-  <li><code class="language-plaintext highlighter-rouge">record_steps</code> (boolean, optional, default: true): whether to return intermediate iteration records.</li>
-</ul>
+<p>Factors an odd composite integer <em>n</em> by finding <em>x</em>, <em>y</em> such that <em>n</em> = <em>x</em>&sup2; &minus; <em>y</em>&sup2; = (<em>x</em> &minus; <em>y</em>)(<em>x</em> + <em>y</em>). Evaluates each attempt against a 20-prime Legendre quadratic residue sieve before testing exact square roots.</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/fermat?n=5959"</span>
 </code></pre></div></div>
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"ok"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">5959</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"initial_x"</span><span class="p">:</span><span class="w"> </span><span class="mi">78</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"steps_count"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"found"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">59</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"q"</span><span class="p">:</span><span class="w"> </span><span class="mi">101</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">21</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"found"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"steps"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-    </span><span class="p">{</span><span class="w"> </span><span class="nl">"step"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">78</span><span class="p">,</span><span class="w"> </span><span class="nl">"r"</span><span class="p">:</span><span class="w"> </span><span class="mi">125</span><span class="p">,</span><span class="w"> </span><span class="nl">"sieve_passed"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nl">"rejected_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nl">"is_square"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span><span class="w">
-    </span><span class="p">{</span><span class="w"> </span><span class="nl">"step"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">79</span><span class="p">,</span><span class="w"> </span><span class="nl">"r"</span><span class="p">:</span><span class="w"> </span><span class="mi">282</span><span class="p">,</span><span class="w"> </span><span class="nl">"sieve_passed"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nl">"rejected_by"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nl">"is_square"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span><span class="w">
-    </span><span class="p">{</span><span class="w"> </span><span class="nl">"step"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="nl">"r"</span><span class="p">:</span><span class="w"> </span><span class="mi">441</span><span class="p">,</span><span class="w"> </span><span class="nl">"sieve_passed"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nl">"is_square"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nl">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">21</span><span class="w"> </span><span class="p">}</span><span class="w">
-  </span><span class="p">],</span><span class="w">
-  </span><span class="nl">"steps_truncated"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre></div></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"ok"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nl">"n"</span><span class="p">:</span><span class="mi">5959</span><span class="p">,</span><span class="nl">"initial_x"</span><span class="p">:</span><span class="mi">78</span><span class="p">,</span><span class="nl">"steps_count"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="nl">"found"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nl">"p"</span><span class="p">:</span><span class="mi">59</span><span class="p">,</span><span class="nl">"q"</span><span class="p">:</span><span class="mi">101</span><span class="p">,</span><span class="nl">"x"</span><span class="p">:</span><span class="mi">80</span><span class="p">,</span><span class="nl">"y"</span><span class="p">:</span><span class="mi">21</span><span class="p">,</span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="mi">42</span><span class="p">,</span><span class="nl">"reason"</span><span class="p">:</span><span class="s2">"found"</span><span class="p">}</span>
+</code></pre></div></div>
 
-<h4 id="the-chamber-of-primes-websocket-v1mathchamberws">The Chamber of Primes WebSocket (<code class="language-plaintext highlighter-rouge">/v1/math/chamber/ws</code>)</h4>
+<h4 id="chamber-ws">The Chamber of Primes WebSocket</h4>
 
-<p>Bidirectional WebSocket streaming endpoint for real-time factorization visualization and step-by-step playback on <code class="language-plaintext highlighter-rouge">chamber.html</code>.</p>
+<p>Bidirectional WebSocket streaming endpoint (<code class="language-plaintext highlighter-rouge">/v1/math/chamber/ws</code>) for real-time visualization and step-by-step playback on <a href="/chamber.html">The Chamber of Primes</a>.</p>
 
-<ul>
-  <li><strong>Client Action Frames</strong>:
-    <ul>
-      <li><code class="language-plaintext highlighter-rouge">{"action": "start", "n": "5959", "delay_ms": 50, "max_steps": 1000}</code></li>
-      <li><code class="language-plaintext highlighter-rouge">{"action": "pause"}</code></li>
-      <li><code class="language-plaintext highlighter-rouge">{"action": "resume"}</code></li>
-      <li><code class="language-plaintext highlighter-rouge">{"action": "step"}</code></li>
-      <li><code class="language-plaintext highlighter-rouge">{"action": "speed", "delay_ms": 20}</code></li>
-      <li><code class="language-plaintext highlighter-rouge">{"action": "stop"}</code></li>
-    </ul>
-  </li>
-  <li><strong>Server Event Frames</strong>:
-    <ul>
-      <li><code class="language-plaintext highlighter-rouge">{"type": "start", "n": 5959, "initial_x": 78}</code></li>
-      <li><code class="language-plaintext highlighter-rouge">{"type": "step", "step": 1, "x": 78, "r": 125, "sieve_passed": false, "rejected_by": 3, "is_square": false}</code></li>
-      <li><code class="language-plaintext highlighter-rouge">{"type": "candidate", "step": 3, "x": 80, "r": 441, "sieve_passed": true, "is_square": true, "y": 21}</code></li>
-      <li><code class="language-plaintext highlighter-rouge">{"type": "found", "step": 3, "x": 80, "y": 21, "p": 59, "q": 101, "elapsed_us": 42}</code></li>
-      <li><code class="language-plaintext highlighter-rouge">{"type": "done", "reason": "found", "step": 3, "p": 59, "q": 101, "elapsed_us": 42}</code></li>
-    </ul>
-  </li>
-</ul>
+<p>Supports client action frames (<code class="language-plaintext highlighter-rouge">start</code>, <code class="language-plaintext highlighter-rouge">pause</code>, <code class="language-plaintext highlighter-rouge">resume</code>, <code class="language-plaintext highlighter-rouge">step</code>, <code class="language-plaintext highlighter-rouge">speed</code>, <code class="language-plaintext highlighter-rouge">stop</code>) and streams server event frames (<code class="language-plaintext highlighter-rouge">start</code>, <code class="language-plaintext highlighter-rouge">step</code>, <code class="language-plaintext highlighter-rouge">candidate</code>, <code class="language-plaintext highlighter-rouge">found</code>, <code class="language-plaintext highlighter-rouge">done</code>).</p>
 
-<h4 id="mersenne-numbers--lucaslehmer-test-v1mathmersenne">Mersenne numbers &amp; Lucas–Lehmer test (<code class="language-plaintext highlighter-rouge">/v1/math/mersenne</code>)</h4>
+<h4 id="mersenne">Mersenne numbers &amp; Lucas–Lehmer test</h4>
 
-<p>Performs the deterministic Lucas–Lehmer primality test on Mersenne number $M_p = 2^p - 1$ for exponent $2 \le p \le 5000$. When $M_p$ is prime, also computes the corresponding Euclid–Euler even perfect number 2<sup>p−1</sup>(2<sup>p</sup> − 1) using pure Rust arbitrary-precision bit arithmetic.</p>
-
-<p>Parameters:</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">p</code> (integer, optional): prime exponent to evaluate.</li>
-  <li><code class="language-plaintext highlighter-rouge">limit</code> (integer, optional, default: 127): when <code class="language-plaintext highlighter-rouge">p</code> is omitted, returns a list of all prime exponents $\le \text{limit}$ yielding Mersenne primes.</li>
-</ul>
+<p>Performs the deterministic Lucas–Lehmer primality test on Mersenne number <em>M<sub>p</sub></em> = 2<sup><em>p</em></sup> &minus; 1 for exponent 2 &le; <em>p</em> &le; 5000. When <em>M<sub>p</sub></em> is prime, also computes the corresponding Euclid–Euler even perfect number 2<sup><em>p</em>&minus;1</sup>(2<sup><em>p</em></sup> &minus; 1).</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/mersenne?p=31"</span>
 </code></pre></div></div>
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"mp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2147483647"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"p_is_prime"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"is_prime"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"bits"</span><span class="p">:</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"digits"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"perfect_number"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2305843008139952128"</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre></div></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"p"</span><span class="p">:</span><span class="mi">31</span><span class="p">,</span><span class="nl">"mp"</span><span class="p">:</span><span class="s2">"2147483647"</span><span class="p">,</span><span class="nl">"p_is_prime"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nl">"is_prime"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nl">"bits"</span><span class="p">:</span><span class="mi">31</span><span class="p">,</span><span class="nl">"digits"</span><span class="p">:</span><span class="mi">10</span><span class="p">,</span><span class="nl">"perfect_number"</span><span class="p">:</span><span class="s2">"2305843008139952128"</span><span class="p">}</span>
+</code></pre></div></div>
 
-<p>Enumerate Mersenne prime exponents up to limit:</p>
+<p>Enumerate known Mersenne prime exponents up to limit:</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/mersenne?limit=127"</span>
 </code></pre></div></div>
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"limit"</span><span class="p">:</span><span class="w"> </span><span class="mi">127</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"primes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">,</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span><span class="w"> </span><span class="mi">61</span><span class="p">,</span><span class="w"> </span><span class="mi">89</span><span class="p">,</span><span class="w"> </span><span class="mi">107</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span><span class="p">]</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre></div></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"limit"</span><span class="p">:</span><span class="mi">127</span><span class="p">,</span><span class="nl">"primes"</span><span class="p">:[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">13</span><span class="p">,</span><span class="mi">17</span><span class="p">,</span><span class="mi">19</span><span class="p">,</span><span class="mi">31</span><span class="p">,</span><span class="mi">61</span><span class="p">,</span><span class="mi">89</span><span class="p">,</span><span class="mi">107</span><span class="p">,</span><span class="mi">127</span><span class="p">]}</span>
+</code></pre></div></div>
 
-<h4 id="euclideuler-perfect-numbers-v1mathperfect">Euclid–Euler perfect numbers (<code class="language-plaintext highlighter-rouge">/v1/math/perfect</code>)</h4>
+<h4 id="perfect">Euclid–Euler perfect numbers</h4>
 
-<p>Evaluates whether a given integer $n$ is a perfect number ($\sigma(n) = 2n$), or generates the even perfect number corresponding to prime exponent $p$.</p>
-
-<p>Parameters:</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">n</code> (integer, optional): test if sum of proper divisors equals $n$.</li>
-  <li><code class="language-plaintext highlighter-rouge">p</code> (integer, optional): generate even perfect number for Mersenne prime exponent $p$.</li>
-</ul>
+<p>Evaluates whether a given integer <em>n</em> is a perfect number (&sigma;(<em>n</em>) = 2<em>n</em>), or generates the even perfect number corresponding to prime exponent <em>p</em>.</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/perfect?n=28&amp;p=7"</span>
 </code></pre></div></div>
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">28</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"is_perfect"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"sigma"</span><span class="p">:</span><span class="w"> </span><span class="mi">56</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"p"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"perfect_number"</span><span class="p">:</span><span class="w"> </span><span class="s2">"8128"</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre></div></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"n"</span><span class="p">:</span><span class="mi">28</span><span class="p">,</span><span class="nl">"is_perfect"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nl">"sigma"</span><span class="p">:</span><span class="mi">56</span><span class="p">,</span><span class="nl">"p"</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span><span class="nl">"perfect_number"</span><span class="p">:</span><span class="s2">"8128"</span><span class="p">}</span>
+</code></pre></div></div>
 
-<h4 id="pollards-p-1-integer-factorization-v1mathpm1">Pollard’s $p-1$ integer factorization (<code class="language-plaintext highlighter-rouge">/v1/math/pm1</code>)</h4>
+<h4 id="pm1">Pollard's <em>p</em> &minus; 1 integer factorization</h4>
 
-<p>Executes two-stage Pollard’s $p-1$ algorithm to find non-trivial factors of composite integer $n$. Stage 1 uses prime powers up to bound $B_1$ with automatic prime backtracking to prevent factor collapse ($\gcd = n$). Stage 2 searches for factors where $p-1$ has a single larger prime factor $q \in (B_1, B_2]$ using a cached prime-gap baby-step table.</p>
-
-<p>Parameters:</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">n</code> (integer, required): composite integer to factor ($n \ge 2$).</li>
-  <li><code class="language-plaintext highlighter-rouge">b1</code> (integer, optional, default: 1000): Stage 1 smoothness bound ($2 \le B_1 \le 1\,000\,000$).</li>
-  <li><code class="language-plaintext highlighter-rouge">b2</code> (integer, optional, default: $10 \times B_1$): Stage 2 smoothness bound ($B_1 \le B_2 \le 5\,000\,000$).</li>
-  <li><code class="language-plaintext highlighter-rouge">base</code> (integer, optional, default: 2): initial exponentiation base $a$ ($1 &lt; a &lt; n$).</li>
-</ul>
+<p>Executes two-stage Pollard's <em>p</em> &minus; 1 algorithm to find non-trivial factors of composite integer <em>n</em>. Stage 1 uses prime powers up to bound <em>B</em><sub>1</sub> with automatic prime backtracking to prevent factor collapse (gcd = <em>n</em>). Stage 2 searches for factors where <em>p</em> &minus; 1 has a single larger prime factor <em>q</em> &isin; (<em>B</em><sub>1</sub>, <em>B</em><sub>2</sub>] using a cached prime-gap baby-step table.</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/pm1?n=1393429&amp;b1=20&amp;b2=100"</span>
 </code></pre></div></div>
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">1393429</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"factor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1009</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"cofactor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1381</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"stage"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"b1"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"b2"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"base"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"p_minus_1"</span><span class="p">:</span><span class="w"> </span><span class="mi">1008</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"p_minus_1_factors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
-    </span><span class="p">{</span><span class="w"> </span><span class="nl">"prime"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"exponent"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">},</span><span class="w">
-    </span><span class="p">{</span><span class="w"> </span><span class="nl">"prime"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nl">"exponent"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">},</span><span class="w">
-    </span><span class="p">{</span><span class="w"> </span><span class="nl">"prime"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="nl">"exponent"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span><span class="w">
-  </span><span class="p">],</span><span class="w">
-  </span><span class="nl">"p_minus_1_expression"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2^4 * 3^2 * 7"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Found non-trivial factor p = 1009 in Stage 1"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre></div></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"n"</span><span class="p">:</span><span class="mi">1393429</span><span class="p">,</span><span class="nl">"factor"</span><span class="p">:</span><span class="mi">1009</span><span class="p">,</span><span class="nl">"cofactor"</span><span class="p">:</span><span class="mi">1381</span><span class="p">,</span><span class="nl">"success"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nl">"stage"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nl">"b1"</span><span class="p">:</span><span class="mi">20</span><span class="p">,</span><span class="nl">"b2"</span><span class="p">:</span><span class="mi">100</span><span class="p">,</span><span class="nl">"base"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="nl">"p_minus_1"</span><span class="p">:</span><span class="mi">1008</span><span class="p">,</span><span class="nl">"p_minus_1_factors"</span><span class="p">:[{</span><span class="nl">"prime"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="nl">"exponent"</span><span class="p">:</span><span class="mi">4</span><span class="p">},{</span><span class="nl">"prime"</span><span class="p">:</span><span class="mi">3</span><span class="p">,</span><span class="nl">"exponent"</span><span class="p">:</span><span class="mi">2</span><span class="p">},{</span><span class="nl">"prime"</span><span class="p">:</span><span class="mi">7</span><span class="p">,</span><span class="nl">"exponent"</span><span class="p">:</span><span class="mi">1</span><span class="p">}],</span><span class="nl">"p_minus_1_expression"</span><span class="p">:</span><span class="s2">"2^4 * 3^2 * 7"</span><span class="p">,</span><span class="nl">"steps"</span><span class="p">:</span><span class="mi">8</span><span class="p">,</span><span class="nl">"message"</span><span class="p">:</span><span class="s2">"Found non-trivial factor p = 1009 in Stage 1"</span><span class="p">,</span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="mi">42</span><span class="p">}</span>
+</code></pre></div></div>
 
-<h4 id="lenstras-elliptic-curve-factorization-ecm-v1mathecm">Lenstra’s elliptic curve factorization (ECM) (<code class="language-plaintext highlighter-rouge">/v1/math/ecm</code>)</h4>
+<h4 id="ecm">Lenstra's elliptic curve factorization (ECM)</h4>
 
-<p>Executes Lenstra’s Elliptic Curve Method (ECM) to factor composite integer $n$. Generates pseudo-random Weierstrass curves $y^2 \equiv x^3 + ax + b \pmod n$ using deterministic SplitMix64 pseudo-random generation with seed $s$. Tests curves in two stages: Stage 1 multiplies point $P$ by prime powers up to bound $B_1$, trapping non-trivial factors when affine coordinate slopes have $\gcd(\text{denominator}, n) &gt; 1$. Stage 2 tests prime difference steps in $(B_1, B_2]$.</p>
-
-<p>Parameters:</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">n</code> (integer, required): composite integer to factor ($n \ge 2$).</li>
-  <li><code class="language-plaintext highlighter-rouge">b1</code> (integer, optional, default: 1000): Stage 1 smoothness bound ($2 \le B_1 \le 1\,000\,000$).</li>
-  <li><code class="language-plaintext highlighter-rouge">b2</code> (integer, optional, default: $10 \times B_1$): Stage 2 smoothness bound ($B_1 \le B_2 \le 5\,000\,000$).</li>
-  <li><code class="language-plaintext highlighter-rouge">curves</code> (integer, optional, default: 20): maximum number of curves to test ($1 \le \text{curves} \le 500$).</li>
-  <li><code class="language-plaintext highlighter-rouge">seed</code> (integer, optional, default: 42): PRNG seed for reproducible curve generation.</li>
-</ul>
+<p>Executes Lenstra's Elliptic Curve Method (ECM) to factor composite integer <em>n</em>. Generates pseudo-random Weierstrass curves <em>y</em><sup>2</sup> &equiv; <em>x</em><sup>3</sup> + <em>ax</em> + <em>b</em> (mod <em>n</em>) using deterministic SplitMix64 pseudo-random generation with seed <em>s</em>. Tests curves in two stages: Stage 1 multiplies point <em>P</em> by prime powers up to bound <em>B</em><sub>1</sub>, trapping non-trivial factors when affine coordinate slopes have gcd(denominator, <em>n</em>) &gt; 1. Stage 2 tests prime difference steps in (<em>B</em><sub>1</sub>, <em>B</em><sub>2</sub>].</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/ecm?n=1393429&amp;b1=50&amp;curves=10&amp;seed=42"</span>
 </code></pre></div></div>
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">1393429</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"factor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1009</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"cofactor"</span><span class="p">:</span><span class="w"> </span><span class="mi">1381</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"curve_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"curves_tested"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"stage"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"b1"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"b2"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"a"</span><span class="p">:</span><span class="w"> </span><span class="mi">237890</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"b"</span><span class="p">:</span><span class="w"> </span><span class="mi">478392</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Found non-trivial factor p = 1009 on curve 1 in Stage 1"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">142</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre></div></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"n"</span><span class="p">:</span><span class="mi">1393429</span><span class="p">,</span><span class="nl">"factor"</span><span class="p">:</span><span class="mi">1009</span><span class="p">,</span><span class="nl">"cofactor"</span><span class="p">:</span><span class="mi">1381</span><span class="p">,</span><span class="nl">"success"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nl">"curve_index"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nl">"curves_tested"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nl">"stage"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nl">"b1"</span><span class="p">:</span><span class="mi">50</span><span class="p">,</span><span class="nl">"b2"</span><span class="p">:</span><span class="mi">500</span><span class="p">,</span><span class="nl">"a"</span><span class="p">:</span><span class="mi">237890</span><span class="p">,</span><span class="nl">"b"</span><span class="p">:</span><span class="mi">478392</span><span class="p">,</span><span class="nl">"steps"</span><span class="p">:</span><span class="mi">15</span><span class="p">,</span><span class="nl">"message"</span><span class="p">:</span><span class="s2">"Found non-trivial factor p = 1009 on curve 1 in Stage 1"</span><span class="p">,</span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="mi">142</span><span class="p">}</span>
+</code></pre></div></div>
 
-<h4 id="dixons-random-squares-integer-factorization-v1mathdixon">Dixon’s random squares integer factorization (<code class="language-plaintext highlighter-rouge">/v1/math/dixon</code>)</h4>
+<h4 id="dixon">Dixon's random squares integer factorization</h4>
 
-<table>
-  <tbody>
-    <tr>
-      <td>Executes Dixon’s random squares integer factorization to factor composite integer $n$. Assembles a factor base $F = {-1, 2} \cup {p \le B \mid \left(\frac{n}{p}\right) = 1}$, then searches for $B$-smooth centered residues $r \equiv x^2 \pmod n$. Performs Gaussian elimination over $\mathbb{F}_2$ on residue prime exponent vectors to detect null-space linear dependencies yielding congruent squares $X^2 \equiv Y^2 \pmod n$. Non-trivial factors are retrieved via $\gcd(</td>
-      <td>X - Y</td>
-      <td>, n)$.</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Parameters:</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">n</code> (integer, required): composite integer to factor ($n \ge 4$).</li>
-  <li><code class="language-plaintext highlighter-rouge">b</code> (integer, optional, default: 50): smoothness bound $B$ limiting primes in the factor base ($2 \le B \le 1000$).</li>
-  <li><code class="language-plaintext highlighter-rouge">max_steps</code> (integer, optional, default: 50000): maximum search candidates $x$ before termination (1 ≤ max_steps ≤ 500,000).</li>
-</ul>
+<p>Executes Dixon's random squares integer factorization to factor composite integer <em>n</em>. Assembles a factor base <em>F</em> = {-1, 2} &cup; {<em>p</em> &le; <em>B</em> | (<em>n</em>/<em>p</em>) = 1}, then searches for <em>B</em>-smooth centered residues <em>r</em> &equiv; <em>x</em><sup>2</sup> (mod <em>n</em>). Performs Gaussian elimination over GF(2) on residue prime exponent vectors to detect null-space linear dependencies yielding congruent squares <em>X</em><sup>2</sup> &equiv; <em>Y</em><sup>2</sup> (mod <em>n</em>). Non-trivial factors are retrieved via gcd(|<em>X</em> &minus; <em>Y</em>|, <em>n</em>).</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/dixon?n=84923&amp;b=30"</span>
 </code></pre></div></div>
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">84923</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"factor"</span><span class="p">:</span><span class="w"> </span><span class="mi">163</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"cofactor"</span><span class="p">:</span><span class="w"> </span><span class="mi">521</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"b"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"factor_base_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"relations_needed"</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"relations_found"</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">505</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"congruence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"505² ≡ 16² (mod 84923)"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Found non-trivial factor p = 163 via Dixon's method"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">68</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre></div></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"n"</span><span class="p">:</span><span class="mi">84923</span><span class="p">,</span><span class="nl">"factor"</span><span class="p">:</span><span class="mi">163</span><span class="p">,</span><span class="nl">"cofactor"</span><span class="p">:</span><span class="mi">521</span><span class="p">,</span><span class="nl">"success"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nl">"b"</span><span class="p">:</span><span class="mi">30</span><span class="p">,</span><span class="nl">"factor_base_size"</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span><span class="nl">"relations_needed"</span><span class="p">:</span><span class="mi">14</span><span class="p">,</span><span class="nl">"relations_found"</span><span class="p">:</span><span class="mi">14</span><span class="p">,</span><span class="nl">"x"</span><span class="p">:</span><span class="mi">505</span><span class="p">,</span><span class="nl">"y"</span><span class="p">:</span><span class="mi">16</span><span class="p">,</span><span class="nl">"congruence"</span><span class="p">:</span><span class="s2">"505² ≡ 16² (mod 84923)"</span><span class="p">,</span><span class="nl">"steps"</span><span class="p">:</span><span class="mi">14</span><span class="p">,</span><span class="nl">"message"</span><span class="p">:</span><span class="s2">"Found non-trivial factor p = 163 via Dixon's method"</span><span class="p">,</span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="mi">68</span><span class="p">}</span>
+</code></pre></div></div>
 
-<h4 id="quadratic-sieve-integer-factorization-v1mathqs">Quadratic Sieve integer factorization (<code class="language-plaintext highlighter-rouge">/v1/math/qs</code>)</h4>
+<h4 id="qs">Quadratic Sieve (QS) integer factorization</h4>
 
-<table>
-  <tbody>
-    <tr>
-      <td>Executes Carl Pomerance’s Quadratic Sieve (QS) algorithm to factor composite integer $n$. Forms factor base $F = {-1, 2} \cup {p \le B \mid (n/p) = 1}$, computes roots of $Q(x) = (x + \lfloor\sqrt{n}\rfloor)^2 - n \equiv 0 \pmod p$ via Tonelli-Shanks, sieves across interval $[-M, M]$ subtracting $\log_2 p$ from logarithmic approximations, and solves $\mathbb{F}_2$ linear relations via Gaussian elimination to extract congruent squares $X^2 \equiv Y^2 \pmod n$. Non-trivial factors are obtained via $\gcd(</td>
-      <td>X - Y</td>
-      <td>, n)$.</td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Parameters:</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">n</code> (integer, required): composite integer to factor ($n \ge 4$).</li>
-  <li><code class="language-plaintext highlighter-rouge">b</code> (integer, optional, default: 60): smoothness bound $B$ limiting primes in the factor base ($10 \le B \le 5000$).</li>
-  <li><code class="language-plaintext highlighter-rouge">m</code> (integer, optional, default: 3000): sieve radius $M$ defining interval $[-M, M]$ (100 ≤ m ≤ 100,000).</li>
-</ul>
+<p>Executes Carl Pomerance's Quadratic Sieve (QS) algorithm to factor composite integer <em>n</em>. Forms factor base <em>F</em> = {-1, 2} &cup; {<em>p</em> &le; <em>B</em> | (<em>n</em>/<em>p</em>) = 1}, computes roots of <em>Q</em>(<em>x</em>) = (<em>x</em> + &lfloor;&radic;<em>n</em>&rfloor;)<sup>2</sup> &minus; <em>n</em> &equiv; 0 (mod <em>p</em>) via Tonelli-Shanks, sieves across interval [&minus;<em>M</em>, <em>M</em>] subtracting log<sub>2</sub> <em>p</em> from logarithmic approximations, and solves GF(2) linear relations via Gaussian elimination to extract congruent squares <em>X</em><sup>2</sup> &equiv; <em>Y</em><sup>2</sup> (mod <em>n</em>). Non-trivial factors are obtained via gcd(|<em>X</em> &minus; <em>Y</em>|, <em>n</em>).</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/qs?n=84923&amp;b=60&amp;m=3000"</span>
 </code></pre></div></div>
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">84923</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"factor"</span><span class="p">:</span><span class="w"> </span><span class="mi">163</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"cofactor"</span><span class="p">:</span><span class="w"> </span><span class="mi">521</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"b"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"m"</span><span class="p">:</span><span class="w"> </span><span class="mi">3000</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"factor_base_size"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"relations_needed"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"relations_found"</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">84625</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">20021</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"congruence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"84625² ≡ 20021² (mod 84923)"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"candidates_checked"</span><span class="p">:</span><span class="w"> </span><span class="mi">168</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Found factor p = 163 via quadratic sieve congruence 84625² ≡ 20021² (mod 84923)"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">1631</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre></div></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"n"</span><span class="p">:</span><span class="mi">84923</span><span class="p">,</span><span class="nl">"factor"</span><span class="p">:</span><span class="mi">163</span><span class="p">,</span><span class="nl">"cofactor"</span><span class="p">:</span><span class="mi">521</span><span class="p">,</span><span class="nl">"success"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nl">"b"</span><span class="p">:</span><span class="mi">60</span><span class="p">,</span><span class="nl">"m"</span><span class="p">:</span><span class="mi">3000</span><span class="p">,</span><span class="nl">"factor_base_size"</span><span class="p">:</span><span class="mi">8</span><span class="p">,</span><span class="nl">"relations_needed"</span><span class="p">:</span><span class="mi">9</span><span class="p">,</span><span class="nl">"relations_found"</span><span class="p">:</span><span class="mi">18</span><span class="p">,</span><span class="nl">"x"</span><span class="p">:</span><span class="mi">84625</span><span class="p">,</span><span class="nl">"y"</span><span class="p">:</span><span class="mi">20021</span><span class="p">,</span><span class="nl">"congruence"</span><span class="p">:</span><span class="s2">"84625² ≡ 20021² (mod 84923)"</span><span class="p">,</span><span class="nl">"candidates_checked"</span><span class="p">:</span><span class="mi">168</span><span class="p">,</span><span class="nl">"message"</span><span class="p">:</span><span class="s2">"Found factor p = 163 via quadratic sieve congruence 84625² ≡ 20021² (mod 84923)"</span><span class="p">,</span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="mi">1631</span><span class="p">}</span>
+</code></pre></div></div>
 
-<h4 id="shankss-square-forms-factorization-v1mathsqufof">Shanks’s Square Forms Factorization (<code class="language-plaintext highlighter-rouge">/v1/math/squfof</code>)</h4>
+<h4 id="squfof">Shanks's square forms factorization (SQUFOF)</h4>
 
-<p>Executes Daniel Shanks’s Square Forms Factorization (SQUFOF) algorithm to factor composite integer $n$ in $O(n^{1/4})$ time. Operates in the infrastructure of binary quadratic forms of discriminant $D = k n$. In Cycle 1, reduces forms until encountering a square form $Q_i = r^2$ at an even step index. In Cycle 2, descends from the square root form to an ambiguous form $P_0 = P_1$, yielding a non-trivial factor as $\gcd(n, P_1)$.</p>
-
-<p>Parameters:</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">n</code> (integer, required): composite integer to factor ($n \ge 4$).</li>
-  <li><code class="language-plaintext highlighter-rouge">max_steps</code> (integer, optional, default: 50000): maximum reduction steps per multiplier (1 ≤ max_steps ≤ 500,000).</li>
-</ul>
+<p>Executes Daniel Shanks's Square Forms Factorization (SQUFOF) algorithm to factor composite integer <em>n</em> in <em>O</em>(<em>n</em><sup>1/4</sup>) time. Operates in the infrastructure of binary quadratic forms of discriminant <em>D</em> = <em>k</em><em>n</em>. In Cycle 1, reduces forms until encountering a square form <em>Q</em><sub><em>i</em></sub> = <em>r</em><sup>2</sup> at an even step index. In Cycle 2, descends from the square root form to an ambiguous form <em>P</em><sub>0</sub> = <em>P</em><sub>1</sub>, yielding a non-trivial factor as gcd(<em>n</em>, <em>P</em><sub>1</sub>).</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/squfof?n=84923"</span>
 </code></pre></div></div>
 
-<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
-  </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">84923</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"factor"</span><span class="p">:</span><span class="w"> </span><span class="mi">163</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"cofactor"</span><span class="p">:</span><span class="w"> </span><span class="mi">521</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"multiplier"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"cycle1_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"cycle2_steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"square_q"</span><span class="p">:</span><span class="w"> </span><span class="mi">1156</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"sqrt_q"</span><span class="p">:</span><span class="w"> </span><span class="mi">34</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Found non-trivial factor p = 163 via SQUFOF (multiplier k = 1, cycle 1 = 4 steps, cycle 2 = 2 steps)"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="w">
-</span><span class="p">}</span><span class="w">
-</span></code></pre></div></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="nl">"n"</span><span class="p">:</span><span class="mi">84923</span><span class="p">,</span><span class="nl">"factor"</span><span class="p">:</span><span class="mi">163</span><span class="p">,</span><span class="nl">"cofactor"</span><span class="p">:</span><span class="mi">521</span><span class="p">,</span><span class="nl">"success"</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nl">"multiplier"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nl">"cycle1_steps"</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span><span class="nl">"cycle2_steps"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="nl">"square_q"</span><span class="p">:</span><span class="mi">1156</span><span class="p">,</span><span class="nl">"sqrt_q"</span><span class="p">:</span><span class="mi">34</span><span class="p">,</span><span class="nl">"message"</span><span class="p">:</span><span class="s2">"Found non-trivial factor p = 163 via SQUFOF (multiplier k = 1, cycle 1 = 4 steps, cycle 2 = 2 steps)"</span><span class="p">,</span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="mi">25</span><span class="p">}</span>
+</code></pre></div></div>
 
 <h3 id="input-contract-and-status-codes">Input contract and status codes</h3>
 
