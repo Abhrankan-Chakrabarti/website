@@ -10,7 +10,7 @@ The service is intentionally small and intentionally narrow:
 - the core `/api/*` service provides health, application metadata, read-only mathematical calculations, and an authenticated system snapshot; it does not use a database
 - the separate `/school/*` surface contains a public static UI and a read-only SQLite API configured by `SCHOOL_DB_PATH`
 - the public School UI and exact `/school/api/health` route are not authenticated; the remaining `/school/api/` routes are protected by Nginx HTTP Basic Authentication
-- `crypto-lab` under `/crypto-api/*` is a separate process for hash/HMAC demos only; it does not store keys or replace a KMS
+- `crypto-lab` under `/crypto-api/*` is a separate Rust/Axum process for cryptographic demonstrations, number-theory tooling, and the persistent FactorDB learning platform; it does not store production secrets or replace a KMS
 
 ## Service architecture
 
@@ -816,9 +816,9 @@ Repository: [foxhackerzdevs/crypto-lab](https://github.com/foxhackerzdevs/crypto
 
 ### Purpose and non-goals
 
-**Purpose:** small, self-hosted service for SHA-2 hashing, HMAC generate/verify,
-and number-theoretic / elliptic curve cryptography exploration (FoxMath algorithms)
-for learning and lab experiments.
+**Purpose:** self-hosted service for SHA-2 hashing, HMAC generate/verify,
+number-theoretic / elliptic curve cryptography exploration (FoxMath algorithms),
+and the FactorDB knowledge graph and learning platform.
 
 **Non-goals (intentionally unsupported):**
 
@@ -965,6 +965,53 @@ Exact health/info and math prefix matches keep those exploration endpoints publi
 | **Dixon's Factorization** | Dixon's random squares integer factorization ($B$-smooth quadratic residues with $\mathbb{F}_2$ Gaussian elimination). |
 | **Quadratic Sieve (QS)** | Quadratic Sieve integer factorization over polynomial sieve array and $\mathbb{F}_2$ Gaussian elimination. |
 | **Shanks's SQUFOF** | Shanks's square forms integer factorization ($O(n^{1/4})$ infrastructure reduction). |
+| **FactorDB** | Persistent factorization records, status/history lookup, discovery analytics, collections, topics, timelines, comparisons, missions, paths, knowledge map, recommendations, and research workspaces. |
+
+### FactorDB routes
+
+Public JSON read routes:
+
+```text
+GET /crypto-api/v1/factordb/lookup?n=<integer>
+GET /crypto-api/v1/factordb/status?n=<integer>
+GET /crypto-api/v1/factordb/history?n=<integer>
+GET /crypto-api/v1/factordb/stats
+GET /crypto-api/v1/factordb/recent
+GET /crypto-api/v1/factordb/methods
+GET /crypto-api/v1/factordb/completions
+GET /crypto-api/v1/factordb/dashboard
+```
+
+FactorDB submission and server-side improvement remain protected by Nginx Basic Auth:
+
+```text
+POST /crypto-api/v1/factordb/submit
+POST /crypto-api/v1/factordb/improve
+```
+
+Public server-rendered FactorDB routes:
+
+```text
+/crypto-api/factordb
+/crypto-api/factordb/dashboard
+/crypto-api/factordb/highlights
+/crypto-api/factordb/collections
+/crypto-api/factordb/topics
+/crypto-api/factordb/workspaces
+/crypto-api/factordb/workspaces/gnfs
+/crypto-api/factordb/workspaces/ecm
+/crypto-api/factordb/workspaces/rsa
+/crypto-api/factordb/learn
+/crypto-api/factordb/learn/advanced
+/crypto-api/factordb/timeline
+/crypto-api/factordb/compare
+/crypto-api/factordb/missions
+/crypto-api/factordb/paths
+/crypto-api/factordb/map
+/crypto-api/factordb/explore/which-algorithm
+/crypto-api/factordb/explore/recommend
+/crypto-api/factordb/guides
+```
 
 ### Application information
 
@@ -976,7 +1023,7 @@ curl -sS https://abhrankan.duckdns.org/crypto-api/v1/info
 {
   "service": "crypto-lab",
   "api": "v1",
-  "version": "0.14.0",
+  "version": "0.23.0",
   "endpoints": [
     "GET /health",
     "GET /v1/info",
@@ -1047,7 +1094,46 @@ curl -sS https://abhrankan.duckdns.org/crypto-api/v1/info
     "GET /v1/math/qs",
     "POST /v1/math/qs",
     "GET /v1/math/squfof",
-    "POST /v1/math/squfof"
+    "POST /v1/math/squfof",
+    "GET /v1/factordb/lookup",
+    "GET /v1/factordb/status",
+    "GET /v1/factordb/history",
+    "GET /v1/factordb/stats",
+    "GET /v1/factordb/recent",
+    "GET /v1/factordb/methods",
+    "GET /v1/factordb/completions",
+    "GET /v1/factordb/dashboard",
+    "GET /factordb",
+    "GET /factordb/dashboard",
+    "GET /factordb/highlights",
+    "GET /factordb/recent",
+    "GET /factordb/partially-factored",
+    "GET /factordb/completions",
+    "GET /factordb/largest",
+    "GET /factordb/random",
+    "GET /factordb/methods",
+    "GET /factordb/collections",
+    "GET /factordb/collections/:slug",
+    "GET /factordb/workspaces",
+    "GET /factordb/workspaces/:slug",
+    "GET /factordb/topics",
+    "GET /factordb/topics/:slug",
+    "GET /factordb/learn",
+    "GET /factordb/learn/advanced",
+    "GET /factordb/timeline",
+    "GET /factordb/compare",
+    "GET /factordb/explore/which-algorithm",
+    "GET /factordb/explore/recommend",
+    "GET /factordb/guides",
+    "GET /factordb/guides/:slug",
+    "GET /factordb/missions",
+    "GET /factordb/paths",
+    "GET /factordb/map",
+    "GET /factordb/method/:method",
+    "GET /factordb/history/:n",
+    "GET /factordb/:n",
+    "POST /v1/factordb/submit",
+    "POST /v1/factordb/improve"
   ],
   "build_profile": "release",
   "environment": "production"

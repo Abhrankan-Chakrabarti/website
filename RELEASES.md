@@ -1,5 +1,53 @@
 # Releases
 
+### [crypto-lab v0.23.0] — 2026-12-11
+
+**Phase 9.1 Research Workspaces.**
+
+#### Added
+- Added `/factordb/workspaces`, plus GNFS, ECM, and RSA research dossiers.
+- Each workspace combines FactorDB records, topics, guides, comparisons, timeline milestones, missions, and graph-scored recommendations.
+- Added workspace routes and 75-test workspace coverage to the `crypto-lab` route registry.
+- Updated the crypto-lab README and public Nginx route allowlist for workspace paths.
+
+### [crypto-lab v0.22.0] — 2026-12-11
+
+**Phase 8.2 Dynamic Exploration Recommendations.**
+
+#### Added
+- Added context-aware recommendation scoring across the FactorDB knowledge graph.
+- Expanded `/factordb/explore/recommend` with adaptive scoring based on the selected context and learning level.
+
+### [crypto-lab v0.21.0] — 2026-12-11
+
+**Phase 8.1 Recommended Next Nodes.**
+
+#### Added
+- Added recommended-next-node suggestions across the FactorDB knowledge graph.
+
+### [crypto-lab v0.20.0] — 2026-12-10
+
+**Phase 8.1 Knowledge Map.**
+
+#### Added
+- Added `/factordb/map` as a central knowledge graph navigation hub.
+- Added recommended-next-node guidance across collections, topics, methods, records, missions, and learning routes.
+
+### [crypto-lab v0.19.0] — 2026-12-10
+
+**Phase 8.0 Curated Exploration Paths.**
+
+#### Added
+- Added `/factordb/paths` for curated Cryptography, Factorization, Prime Discovery, and Fermat & Cunningham journeys.
+
+### [crypto-lab v0.18.0] — 2026-12-10
+
+**Phase 7 Research Missions.**
+
+#### Added
+- Added `/factordb/missions` and guided investigations for RSA-140, ECM vs p−1, Euler-to-Cunningham, and M127.
+- Linked missions into timelines, guides, collections, topics, and record pages.
+
 ### [v0.17.0] — 2026-11-04
 
 **Number Theory Explorer & Sharing Suite, Elliptic Curve Point Addition, Continued Fractions, and Typography Integrity.**

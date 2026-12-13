@@ -1,7 +1,10 @@
 # The Chamber of Primes: Fermat Factorization & Sieve of Ma'at
 
-> **Releases:** `crypto-lab v0.8.0` & `website v0.10.0`  
-> **Status:** All 45 tests passing, zero Clippy/formatting warnings, pushed to GitHub and deployed to production.
+> **Original releases:** `crypto-lab v0.8.0` & `website v0.10.0`
+>
+> **Current crypto-lab:** `v0.23.0`
+>
+> **Historical status:** The original release passed all 45 tests, with zero Clippy/formatting warnings. The current `crypto-lab` suite passes 75 Rust tests.
 
 ---
 
