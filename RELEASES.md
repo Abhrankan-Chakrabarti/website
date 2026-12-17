@@ -1,5 +1,36 @@
 # Releases
 
+### [crypto-lab v0.33.0] — 2026-12-17
+
+**Phase 12.3 Research Graph Visualization.**
+
+#### Added
+- Added zero-JS, server-rendered SVG neighborhood diagram on `/factordb/graph` with weighted edges, midpoint score badges, and accessible `<title>`/`<desc>` labels.
+- Added zero-JS SVG route highlighting on `/factordb/graph/path` with directional border-trimmed arrowheads and clickable node boxes.
+- Added mobile responsive scrolling (`.graph-svg-wrap`), single-column form collapse, and 82-test verification across desktop and mobile viewports.
+
+### [crypto-lab v0.32.0] — 2026-12-17
+
+**Phase 12.2 Research Graph JSON API.**
+
+#### Added
+- Added `GET /v1/factordb/graph` supporting `catalog`, `node`, and `path` modes with `category`, `level`, and `limit` query filters and deterministic node/edge ordering.
+
+### [crypto-lab v0.31.0] — 2026-12-17
+
+**Phase 12.1 Research Graph Path Finder.**
+
+#### Added
+- Added `GET /factordb/graph/path` shortest, highest-weighted path solver across all seven FactorDB node categories with hop-by-hop score explanations.
+
+### [crypto-lab v0.30.0] — 2026-12-17
+
+**Phase 12.0 Research Graph Navigator (alongside v0.24.0–v0.29.0 tracks, journeys, workbenches, and cross-workspace network).**
+
+#### Added
+- Added `GET /factordb/graph` node explorer across workbenches, topics, methods, records, guides, missions, and tracks.
+- Integrated Adaptive Learning Tracks (`/factordb/tracks`), Personalized Journeys (`/factordb/explore/journey`), Adaptive Research Workspaces, Research Workbenches (`/factordb/workbench/:slug`), and Cross-Workspace Research Network.
+
 ### [v0.18.0] — 2026-12-13
 
 **FactorDB Research Workspaces, Zero-Trust Lab Demonstrations, and Expanded Release Documentation.**

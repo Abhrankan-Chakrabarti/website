@@ -1364,6 +1364,7 @@ GET /crypto-api/v1/factordb/recent
 GET /crypto-api/v1/factordb/methods
 GET /crypto-api/v1/factordb/completions
 GET /crypto-api/v1/factordb/dashboard
+GET /crypto-api/v1/factordb/graph
 </code></pre></div></div>
 
 <p>FactorDB submission and server-side improvement remain protected by Nginx Basic Auth:</p>
@@ -1383,6 +1384,9 @@ POST /crypto-api/v1/factordb/improve
 /crypto-api/factordb/workspaces/gnfs
 /crypto-api/factordb/workspaces/ecm
 /crypto-api/factordb/workspaces/rsa
+/crypto-api/factordb/workbench/:slug
+/crypto-api/factordb/tracks
+/crypto-api/factordb/tracks/:slug
 /crypto-api/factordb/learn
 /crypto-api/factordb/learn/advanced
 /crypto-api/factordb/timeline
@@ -1390,8 +1394,11 @@ POST /crypto-api/v1/factordb/improve
 /crypto-api/factordb/missions
 /crypto-api/factordb/paths
 /crypto-api/factordb/map
+/crypto-api/factordb/graph
+/crypto-api/factordb/graph/path
 /crypto-api/factordb/explore/which-algorithm
 /crypto-api/factordb/explore/recommend
+/crypto-api/factordb/explore/journey
 /crypto-api/factordb/guides
 </code></pre></div></div>
 
@@ -1403,7 +1410,7 @@ POST /crypto-api/v1/factordb/improve
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"service"</span><span class="p">:</span><span class="w"> </span><span class="s2">"crypto-lab"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.23.0"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.33.0"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"endpoints"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
     </span><span class="s2">"GET /health"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /v1/info"</span><span class="p">,</span><span class="w">
@@ -1483,6 +1490,7 @@ POST /crypto-api/v1/factordb/improve
     </span><span class="s2">"GET /v1/factordb/methods"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /v1/factordb/completions"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /v1/factordb/dashboard"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"GET /v1/factordb/graph"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/dashboard"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/highlights"</span><span class="p">,</span><span class="w">
@@ -1496,6 +1504,9 @@ POST /crypto-api/v1/factordb/improve
     </span><span class="s2">"GET /factordb/collections/:slug"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/workspaces"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/workspaces/:slug"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"GET /factordb/workbench/:slug"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"GET /factordb/tracks"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"GET /factordb/tracks/:slug"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/topics"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/topics/:slug"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/learn"</span><span class="p">,</span><span class="w">
@@ -1504,11 +1515,14 @@ POST /crypto-api/v1/factordb/improve
     </span><span class="s2">"GET /factordb/compare"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/explore/which-algorithm"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/explore/recommend"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"GET /factordb/explore/journey"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/guides"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/guides/:slug"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/missions"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/paths"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/map"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"GET /factordb/graph"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"GET /factordb/graph/path"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/method/:method"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/history/:n"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /factordb/:n"</span><span class="p">,</span><span class="w">

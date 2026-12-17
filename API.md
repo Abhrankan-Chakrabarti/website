@@ -980,6 +980,7 @@ GET /crypto-api/v1/factordb/recent
 GET /crypto-api/v1/factordb/methods
 GET /crypto-api/v1/factordb/completions
 GET /crypto-api/v1/factordb/dashboard
+GET /crypto-api/v1/factordb/graph
 ```
 
 FactorDB submission and server-side improvement remain protected by Nginx Basic Auth:
@@ -1001,6 +1002,9 @@ Public server-rendered FactorDB routes:
 /crypto-api/factordb/workspaces/gnfs
 /crypto-api/factordb/workspaces/ecm
 /crypto-api/factordb/workspaces/rsa
+/crypto-api/factordb/workbench/:slug
+/crypto-api/factordb/tracks
+/crypto-api/factordb/tracks/:slug
 /crypto-api/factordb/learn
 /crypto-api/factordb/learn/advanced
 /crypto-api/factordb/timeline
@@ -1008,8 +1012,11 @@ Public server-rendered FactorDB routes:
 /crypto-api/factordb/missions
 /crypto-api/factordb/paths
 /crypto-api/factordb/map
+/crypto-api/factordb/graph
+/crypto-api/factordb/graph/path
 /crypto-api/factordb/explore/which-algorithm
 /crypto-api/factordb/explore/recommend
+/crypto-api/factordb/explore/journey
 /crypto-api/factordb/guides
 ```
 
@@ -1023,7 +1030,7 @@ curl -sS https://abhrankan.duckdns.org/crypto-api/v1/info
 {
   "service": "crypto-lab",
   "api": "v1",
-  "version": "0.23.0",
+  "version": "0.33.0",
   "endpoints": [
     "GET /health",
     "GET /v1/info",
@@ -1103,6 +1110,7 @@ curl -sS https://abhrankan.duckdns.org/crypto-api/v1/info
     "GET /v1/factordb/methods",
     "GET /v1/factordb/completions",
     "GET /v1/factordb/dashboard",
+    "GET /v1/factordb/graph",
     "GET /factordb",
     "GET /factordb/dashboard",
     "GET /factordb/highlights",
@@ -1116,6 +1124,9 @@ curl -sS https://abhrankan.duckdns.org/crypto-api/v1/info
     "GET /factordb/collections/:slug",
     "GET /factordb/workspaces",
     "GET /factordb/workspaces/:slug",
+    "GET /factordb/workbench/:slug",
+    "GET /factordb/tracks",
+    "GET /factordb/tracks/:slug",
     "GET /factordb/topics",
     "GET /factordb/topics/:slug",
     "GET /factordb/learn",
@@ -1124,11 +1135,14 @@ curl -sS https://abhrankan.duckdns.org/crypto-api/v1/info
     "GET /factordb/compare",
     "GET /factordb/explore/which-algorithm",
     "GET /factordb/explore/recommend",
+    "GET /factordb/explore/journey",
     "GET /factordb/guides",
     "GET /factordb/guides/:slug",
     "GET /factordb/missions",
     "GET /factordb/paths",
     "GET /factordb/map",
+    "GET /factordb/graph",
+    "GET /factordb/graph/path",
     "GET /factordb/method/:method",
     "GET /factordb/history/:n",
     "GET /factordb/:n",
