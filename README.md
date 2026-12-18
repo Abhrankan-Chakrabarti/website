@@ -42,8 +42,10 @@ website/
 ├── package-lock.json         # Lockfile for dev dependencies
 ├── playwright.config.js      # Playwright multi-project test configuration
 ├── tests/
-│   ├── chamber.spec.js       # The Chamber of Primes E2E visualizer & WebSocket test suite
-│   └── lab-smoke.spec.js     # End-to-end smoke & regression test suite
+│   ├── chamber.spec.js        # The Chamber of Primes E2E visualizer & WebSocket test suite
+│   ├── lab-smoke.spec.js      # End-to-end smoke & regression test suite
+│   ├── research-graph.spec.js # Interactive Research Graph Explorer Playwright tests
+│   └── sovereign-ai.spec.js   # Sovereign AI Zero-Trust visualizer & live demo tests
 ├── assets/
 │   ├── chamber.css           # Chamber visualizer styles
 │   ├── chamber.js            # Chamber WebSocket client & canvas visualizer
@@ -116,6 +118,7 @@ and provides interactive tools for:
 - Mersenne primes, deterministic Lucas–Lehmer primality testing, and prime sequence enumeration (M<sub>p</sub> = 2<sup>p</sup> − 1) with recurrence step tracing
 - Euclid–Euler even perfect numbers (2<sup>p−1</sup>(2<sup>p</sup> − 1)) and aliquot sum verification (σ(n) = 2n)
 - Seeded, reproducible challenge generation across 17 mathematical & cryptographic topics
+- **Interactive Research Graph Explorer (`#graph-explorer`)**: In-page Catalog browsing, Node neighborhood drill-down, weighted Path Finder (`from` → `to`), adaptive difficulty (`beginner`, `intermediate`, `advanced`), request cancellation, error handling, and progressive-enhancement links to server-rendered FactorDB Navigator, Path Finder, Knowledge Map, and Research Workspaces
 - SHA-256 and SHA-512 hashing (authenticated)
 - HMAC generation (authenticated)
 - HMAC verification (authenticated)
@@ -157,8 +160,7 @@ on the authenticated-user allowlist enforced by `lab-api`.
 The core lab API health, metadata, mathematical routes, and Catalan alias are
 public. The system snapshot is protected by Basic Authentication.
 
-The crypto-lab health, information, and `/crypto-api/v1/math/*` routes are public. Hash and HMAC
-operations are protected by Basic Authentication.
+The `crypto-lab` health, information, `/crypto-api/v1/math/*`, and public FactorDB Research Graph / exploration routes (including `GET /crypto-api/v1/factordb/graph` and `/crypto-api/factordb/{graph,graph/path,map,workspaces}`) are public. Hash, HMAC, and FactorDB mutation routes are protected by Basic Authentication.
 
 See [API.md](API.md) for the complete public contract and example Nginx
 configuration.
@@ -197,6 +199,8 @@ The repository includes a persistent, reusable Playwright smoke and regression t
   - **Manual Single-Step Iteration**: Tests `#chamber-btn-step` executing individual Fermat iterations without runaway timer advancement in REST simulation or WebSocket streaming.
   - **Animation Speed Slider**: Validates interactive animation delay slider adjustments and telemetry label sync (`60 ms` → `150 ms`).
   - **Mobile Responsiveness**: Asserts zero horizontal overflow (`scrollWidth <= innerWidth`) on mobile viewport benchmarks (iPhone SE and iPhone 13/14).
+- **Interactive Research Graph Explorer (`tests/research-graph.spec.js`)**: Verifies Catalog browsing, Node neighborhood drill-down, difficulty level switching (`beginner` / `intermediate` / `advanced`), weighted Path Finder (`from` → `to`) + Swap + Reset, accessible validation and HTTP 404/network error handling, keyboard navigation, and zero horizontal overflow at `375px` mobile width.
+- **Sovereign AI Zero-Trust (`tests/sovereign-ai.spec.js`)**: Covers the interactive 4-layer visualizer and live Lab SPDM / `.safetensors` verification demo.
 - **Console & Network Error Tracking**: Asserts zero uncaught runtime exceptions (`pageerror`) and zero unhandled rejections during interaction flows.
 
 To run the suite:
@@ -215,8 +219,8 @@ npm run test:local
 ### GitHub Actions CI
 
 The `.github/workflows/playwright.yml` workflow runs a parallel matrix job on every push and pull request to `main`, plus daily scheduled health checks at 04:00 UTC:
-- **`live`**: Runs `npm run test:live` (32 tests across `lab-smoke.spec.js` and `chamber.spec.js`) against production and publishes `playwright-live-report` artifact on failure.
-- **`local`**: Runs `npm run test:local` (32 tests across `lab-smoke.spec.js` and `chamber.spec.js`) against the local static preview with contract mocks and publishes `playwright-local-report` artifact on failure.
+- **`live`**: Runs `npm run test:live` (38 tests across `chamber.spec.js`, `lab-smoke.spec.js`, `research-graph.spec.js`, and `sovereign-ai.spec.js`) against production and publishes `playwright-live-report` artifact on failure.
+- **`local`**: Runs `npm run test:local` (38 tests across `chamber.spec.js`, `lab-smoke.spec.js`, `research-graph.spec.js`, and `sovereign-ai.spec.js`) against the local static preview with contract mocks and publishes `playwright-local-report` artifact on failure.
 - Both matrix jobs use Chromium `stable` pinned via `browser-actions/setup-chrome@v2` with `--with-deps`.
 
 ## Updating and deploying
