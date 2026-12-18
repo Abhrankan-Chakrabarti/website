@@ -3192,4 +3192,483 @@ function initZeroTrustLabDemo() {
   });
 }
 
+function initResearchGraphExplorer() {
+  const form = document.getElementById("graph-explorer-form");
+  const statusEl = document.getElementById("graph-status");
+  const viewEl = document.getElementById("graph-view");
+  if (!form || !statusEl || !viewEl) return;
+
+  const defaultStatus =
+    "Choose Catalog, Node neighborhood, or Path finder and click Explore graph to query /crypto-api/v1/factordb/graph.";
+  const ssrBase = "https://abhrankan.duckdns.org/crypto-api/factordb";
+
+  const modeTabs = Array.from(document.querySelectorAll("[data-graph-mode]"));
+  const levelBtns = Array.from(document.querySelectorAll("[data-graph-level]"));
+  const modePanels = {
+    catalog: document.getElementById("graph-controls-catalog"),
+    node: document.getElementById("graph-controls-node"),
+    path: document.getElementById("graph-controls-path"),
+  };
+
+  const categorySelect = document.getElementById("graph-category");
+  const limitInput = document.getElementById("graph-limit");
+  const nodeInput = document.getElementById("graph-node-input");
+  const fromInput = document.getElementById("graph-from-input");
+  const toInput = document.getElementById("graph-to-input");
+  const swapBtn = document.getElementById("graph-swap-btn");
+  const runBtn = document.getElementById("graph-run-btn");
+  const resetBtn = document.getElementById("graph-reset-btn");
+  const ssrLink = document.getElementById("graph-ssr-link");
+
+  const state = {
+    mode: "catalog",
+    level: "intermediate",
+    hasQueried: false,
+    requestSeq: 0,
+    controller: null,
+  };
+
+  function makeEl(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined && text !== null) el.textContent = String(text);
+    return el;
+  }
+
+  function updateSsrLink() {
+    if (!ssrLink) return;
+    const params = new URLSearchParams();
+    params.set("level", state.level);
+
+    if (state.mode === "path") {
+      const fromVal = fromInput?.value.trim() || "";
+      const toVal = toInput?.value.trim() || "";
+      if (fromVal) params.set("from", fromVal);
+      if (toVal) params.set("to", toVal);
+      ssrLink.href = `${ssrBase}/graph/path?${params.toString()}`;
+      ssrLink.textContent = "Open SVG path";
+      return;
+    }
+
+    if (state.mode === "node") {
+      const nodeVal = nodeInput?.value.trim() || "";
+      if (nodeVal) params.set("node", nodeVal);
+    } else if (categorySelect?.value && categorySelect.value !== "all") {
+      params.set("category", categorySelect.value);
+    }
+    ssrLink.href = `${ssrBase}/graph?${params.toString()}`;
+    ssrLink.textContent = "Open SVG navigator";
+  }
+
+  function setMode(nextMode) {
+    if (!["catalog", "node", "path"].includes(nextMode)) return;
+    state.mode = nextMode;
+    for (const tab of modeTabs) {
+      const active = tab.dataset.graphMode === nextMode;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+    }
+    for (const [key, panel] of Object.entries(modePanels)) {
+      if (panel) panel.hidden = key !== nextMode;
+    }
+    updateSsrLink();
+  }
+
+  function setLevel(nextLevel, rerun = false) {
+    if (!["beginner", "intermediate", "advanced"].includes(nextLevel)) return;
+    state.level = nextLevel;
+    for (const btn of levelBtns) {
+      const active = btn.dataset.graphLevel === nextLevel;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+    updateSsrLink();
+    if (rerun && state.hasQueried) {
+      runQuery();
+    }
+  }
+
+  function setStatus(text, statusState = "idle") {
+    statusEl.textContent = text;
+    if (statusState === "idle") {
+      delete statusEl.dataset.state;
+    } else {
+      statusEl.dataset.state = statusState;
+    }
+  }
+
+  function buildTargetButton(label, nodeId) {
+    if (!nodeId) {
+      return makeEl("span", "graph-card-title", label);
+    }
+    const btn = makeEl("button", "graph-edge-btn", label);
+    btn.type = "button";
+    btn.dataset.inspectNode = nodeId;
+    btn.title = `Inspect ${nodeId}`;
+    return btn;
+  }
+
+  function renderCatalogView(data) {
+    const counts = data.summary?.category_counts || {};
+    const countEntries = Object.entries(counts);
+    if (countEntries.length > 0) {
+      const chipRow = makeEl("div", "graph-chip-row");
+      for (const [cat, count] of countEntries) {
+        chipRow.append(makeEl("span", "graph-chip", `${cat}: ${count}`));
+      }
+      viewEl.append(chipRow);
+    }
+
+    const nodes = Array.isArray(data.nodes) ? data.nodes : [];
+    const nodesHeading = makeEl("h4", "graph-section-heading", `Nodes (${nodes.length})`);
+    viewEl.append(nodesHeading);
+
+    if (nodes.length === 0) {
+      viewEl.append(makeEl("p", "graph-card-summary", "No nodes matched the selected category filter."));
+    } else {
+      const grid = makeEl("div", "graph-nodes-grid");
+      for (const node of nodes) {
+        const cardBtn = makeEl("button", "graph-card graph-node-card-btn");
+        cardBtn.type = "button";
+        cardBtn.dataset.inspectNode = node.id;
+
+        const top = makeEl("div", "graph-card-top");
+        top.append(makeEl("span", "graph-card-title", node.title || node.id));
+        top.append(makeEl("span", "graph-chip", node.kind || node.category));
+
+        const idLine = makeEl("span", "graph-node-id", node.id);
+        const summaryLine = makeEl("p", "graph-card-summary", node.summary || "");
+        cardBtn.append(top, idLine, summaryLine);
+
+        if (Array.isArray(node.facts) && node.facts.length > 0) {
+          const factsRow = makeEl("div", "graph-chip-row");
+          for (const fact of node.facts.slice(0, 3)) {
+            factsRow.append(makeEl("span", "graph-chip", fact));
+          }
+          cardBtn.append(factsRow);
+        }
+        grid.append(cardBtn);
+      }
+      viewEl.append(grid);
+    }
+
+    const edges = Array.isArray(data.edges) ? data.edges.slice(0, 12) : [];
+    if (edges.length > 0) {
+      viewEl.append(makeEl("h4", "graph-section-heading", `Top weighted connections (${edges.length})`));
+      const edgeList = makeEl("div", "graph-edge-list");
+      for (const edge of edges) {
+        const row = makeEl("div", "graph-edge-row");
+        const header = makeEl("div", "graph-edge-header");
+        const titleGroup = makeEl("div", "graph-chip-row");
+        titleGroup.append(buildTargetButton(edge.from, edge.from));
+        titleGroup.append(makeEl("span", "graph-card-summary", "→"));
+        titleGroup.append(buildTargetButton(`${edge.label} (${edge.to_kind})`, edge.to));
+        header.append(titleGroup, makeEl("span", "graph-chip graph-chip--score", `+${edge.score} pts`));
+        row.append(header, makeEl("p", "graph-edge-reason", edge.reason || ""));
+        edgeList.append(row);
+      }
+      viewEl.append(edgeList);
+    }
+  }
+
+  function renderNodeView(data) {
+    const active = data.active_node;
+    if (active) {
+      const hero = makeEl("div", "graph-card");
+      const top = makeEl("div", "graph-card-top");
+      top.append(makeEl("h4", "graph-card-title", active.title || active.id));
+      top.append(makeEl("span", "graph-chip", active.kind || active.category));
+      hero.append(
+        top,
+        makeEl("span", "graph-node-id", active.id),
+        makeEl("p", "graph-card-summary", active.summary || ""),
+      );
+      if (Array.isArray(active.facts) && active.facts.length > 0) {
+        const factsRow = makeEl("div", "graph-chip-row");
+        for (const fact of active.facts) {
+          factsRow.append(makeEl("span", "graph-chip", fact));
+        }
+        hero.append(factsRow);
+      }
+      if (active.page_path) {
+        const actions = makeEl("div", "lab-actions");
+        const pageLink = makeEl("a", "lab-button lab-button--secondary", "Open SSR dossier");
+        pageLink.href = `https://abhrankan.duckdns.org/crypto-api${active.page_path}`;
+        pageLink.target = "_blank";
+        pageLink.rel = "noopener noreferrer";
+        actions.append(pageLink);
+        hero.append(actions);
+      }
+      viewEl.append(hero);
+    }
+
+    const edges = Array.isArray(data.edges) ? data.edges : [];
+    viewEl.append(makeEl("h4", "graph-section-heading", `Scored connections (${edges.length})`));
+    if (edges.length === 0) {
+      viewEl.append(makeEl("p", "graph-card-summary", "No outgoing edges returned for this node."));
+    } else {
+      const edgeList = makeEl("div", "graph-edge-list");
+      for (const edge of edges) {
+        const row = makeEl("div", "graph-edge-row");
+        const header = makeEl("div", "graph-edge-header");
+        header.append(
+          buildTargetButton(`${edge.label} (${edge.to_kind})`, edge.to),
+          makeEl("span", "graph-chip graph-chip--score", `+${edge.score} pts`),
+        );
+        row.append(header);
+        if (edge.to) row.append(makeEl("span", "graph-node-id", edge.to));
+        row.append(makeEl("p", "graph-edge-reason", edge.reason || ""));
+        edgeList.append(row);
+      }
+      viewEl.append(edgeList);
+    }
+
+    const trails = Array.isArray(data.trails) ? data.trails : [];
+    if (trails.length > 0) {
+      viewEl.append(makeEl("h4", "graph-section-heading", `Suggested research trails (${trails.length})`));
+      const trailList = makeEl("div", "graph-trail-list");
+      for (const trail of trails) {
+        const card = makeEl("div", "graph-trail-card");
+        card.append(
+          makeEl("h5", "graph-card-title", trail.title),
+          makeEl("p", "graph-card-summary", trail.summary),
+        );
+        if (Array.isArray(trail.steps) && trail.steps.length > 0) {
+          const ol = makeEl("ol", "graph-trail-steps");
+          for (const step of trail.steps) {
+            const li = document.createElement("li");
+            const line = makeEl("div", "graph-chip-row");
+            line.append(buildTargetButton(`${step.label} (${step.kind})`, step.node_id));
+            li.append(line);
+            if (step.note) li.append(makeEl("div", "graph-trail-step-note", step.note));
+            ol.append(li);
+          }
+          card.append(ol);
+        }
+        trailList.append(card);
+      }
+      viewEl.append(trailList);
+    }
+  }
+
+  function renderPathView(data) {
+    const path = data.path;
+    if (!path) {
+      viewEl.append(makeEl("p", "graph-card-summary", "Path metadata was missing from the API response."));
+      return;
+    }
+    const headerCard = makeEl("div", "graph-card");
+    const top = makeEl("div", "graph-card-top");
+    top.append(
+      makeEl(
+        "h4",
+        "graph-card-title",
+        path.found
+          ? `Route found (${path.hop_count} hop${path.hop_count === 1 ? "" : "s"})`
+          : "No connecting route found",
+      ),
+      makeEl("span", "graph-chip graph-chip--score", `Total score: ${path.total_score}`),
+    );
+    headerCard.append(top, makeEl("span", "graph-node-id", `${path.from} → ${path.to}`));
+    viewEl.append(headerCard);
+
+    const hops = Array.isArray(path.hops) ? path.hops : [];
+    if (hops.length > 0) {
+      const hopList = makeEl("div", "graph-hop-list");
+      hops.forEach((hop, idx) => {
+        const card = makeEl("div", "graph-hop-card");
+        const hopHeader = makeEl("div", "graph-edge-header");
+        const titleRow = makeEl("div", "graph-chip-row");
+        titleRow.append(makeEl("span", "graph-chip", `Hop ${idx + 1}`));
+        titleRow.append(buildTargetButton(hop.from, hop.from));
+        titleRow.append(makeEl("span", "graph-card-summary", "→"));
+        titleRow.append(buildTargetButton(`${hop.to_label} (${hop.to_kind})`, hop.to));
+        hopHeader.append(titleRow, makeEl("span", "graph-chip graph-chip--score", `+${hop.score} pts`));
+        card.append(hopHeader, makeEl("span", "graph-node-id", hop.to), makeEl("p", "graph-edge-reason", hop.reason || ""));
+        hopList.append(card);
+      });
+      viewEl.append(hopList);
+    }
+  }
+
+  function renderGraphResponse(data) {
+    viewEl.replaceChildren();
+    if (!data || typeof data !== "object" || !data.mode || !data.summary) {
+      setStatus("Received an unexpected Research Graph response format.", "error");
+      return;
+    }
+
+    const totalNodes = data.summary.total_catalog_nodes ?? 0;
+    const returnedNodes = data.summary.returned_nodes ?? 0;
+    const returnedEdges = data.summary.returned_edges ?? 0;
+    const categoryNote = data.category_filter ? ` · category=${data.category_filter}` : "";
+    setStatus(
+      `Loaded ${data.mode} view (level=${data.level}${categoryNote}): ${returnedNodes}/${totalNodes} nodes, ${returnedEdges} edges.`,
+      "ready",
+    );
+
+    if (data.mode === "node") {
+      renderNodeView(data);
+    } else if (data.mode === "path") {
+      renderPathView(data);
+    } else {
+      renderCatalogView(data);
+    }
+  }
+
+  async function runQuery() {
+    const params = new URLSearchParams();
+    params.set("level", state.level);
+
+    if (state.mode === "node") {
+      const nodeVal = nodeInput?.value.trim() || "";
+      if (!nodeVal) {
+        viewEl.replaceChildren();
+        setStatus("Enter a node ID (for example workbench:gnfs) before exploring.", "error");
+        nodeInput?.focus();
+        return;
+      }
+      params.set("node", nodeVal);
+    } else if (state.mode === "path") {
+      const fromVal = fromInput?.value.trim() || "";
+      const toVal = toInput?.value.trim() || "";
+      if (!fromVal || !toVal) {
+        viewEl.replaceChildren();
+        setStatus("Enter both From node ID and To node ID to solve a research path.", "error");
+        (fromVal ? toInput : fromInput)?.focus();
+        return;
+      }
+      params.set("from", fromVal);
+      params.set("to", toVal);
+    } else {
+      const catVal = categorySelect?.value.trim() || "";
+      if (catVal) params.set("category", catVal);
+      const limitVal = limitInput?.value.trim() || "";
+      if (limitVal) params.set("limit", limitVal);
+    }
+
+    updateSsrLink();
+
+    if (state.controller) {
+      state.controller.abort();
+    }
+    const controller = new AbortController();
+    state.controller = controller;
+    const seq = ++state.requestSeq;
+    let timedOut = false;
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 10000);
+
+    state.hasQueried = true;
+    setBusy(runBtn, true, "Loading...");
+    setStatus(`Querying Research Graph (${state.mode}, level=${state.level})...`, "loading");
+
+    try {
+      const data = await fetchCryptoJson(
+        `/v1/factordb/graph?${params.toString()}`,
+        { signal: controller.signal },
+        statusEl,
+      );
+      if (seq !== state.requestSeq) return;
+      renderGraphResponse(data);
+    } catch (err) {
+      if (seq !== state.requestSeq) return;
+      viewEl.replaceChildren();
+      if (err && err.name === "AbortError") {
+        if (!timedOut) return;
+        setStatus("Research Graph request timed out after 10 seconds. Try again or open the SSR navigator.", "error");
+        return;
+      }
+      setStatus(err && err.message ? err.message : "Research Graph request failed.", "error");
+    } finally {
+      clearTimeout(timeoutId);
+      if (seq === state.requestSeq) {
+        state.controller = null;
+        setBusy(runBtn, false);
+      }
+    }
+  }
+
+  for (const tab of modeTabs) {
+    tab.addEventListener("click", () => {
+      setMode(tab.dataset.graphMode);
+    });
+  }
+
+  for (const btn of levelBtns) {
+    btn.addEventListener("click", () => {
+      setLevel(btn.dataset.graphLevel, true);
+    });
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    runQuery();
+  });
+
+  swapBtn?.addEventListener("click", () => {
+    if (!fromInput || !toInput) return;
+    const tmp = fromInput.value;
+    fromInput.value = toInput.value;
+    toInput.value = tmp;
+    updateSsrLink();
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    if (state.controller) {
+      state.controller.abort();
+      state.controller = null;
+    }
+    state.requestSeq += 1;
+    state.hasQueried = false;
+    setBusy(runBtn, false);
+    if (categorySelect) categorySelect.value = "workbench";
+    if (limitInput) limitInput.value = "12";
+    if (nodeInput) nodeInput.value = "";
+    if (fromInput) fromInput.value = "";
+    if (toInput) toInput.value = "";
+    setMode("catalog");
+    setLevel("intermediate", false);
+    viewEl.replaceChildren();
+    setStatus(defaultStatus, "idle");
+  });
+
+  for (const btn of document.querySelectorAll("[data-graph-preset-node]")) {
+    btn.addEventListener("click", () => {
+      if (nodeInput) nodeInput.value = btn.dataset.graphPresetNode || "";
+      setMode("node");
+      runQuery();
+    });
+  }
+
+  for (const btn of document.querySelectorAll("[data-graph-preset-from]")) {
+    btn.addEventListener("click", () => {
+      if (fromInput) fromInput.value = btn.dataset.graphPresetFrom || "";
+      if (toInput) toInput.value = btn.dataset.graphPresetTo || "";
+      setMode("path");
+      runQuery();
+    });
+  }
+
+  viewEl.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target.closest("[data-inspect-node]") : null;
+    if (!target) return;
+    const nextNodeId = target.getAttribute("data-inspect-node");
+    if (!nextNodeId) return;
+    if (nodeInput) nodeInput.value = nextNodeId;
+    setMode("node");
+    runQuery();
+  });
+
+  categorySelect?.addEventListener("change", updateSsrLink);
+  nodeInput?.addEventListener("input", updateSsrLink);
+  fromInput?.addEventListener("input", updateSsrLink);
+  toInput?.addEventListener("input", updateSsrLink);
+
+  updateSsrLink();
+}
+
 initZeroTrustLabDemo();
+initResearchGraphExplorer();

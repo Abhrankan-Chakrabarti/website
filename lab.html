@@ -1012,7 +1012,7 @@
           </div>
           <p class="lab-muted">
             Explore persistent factorization records, collections, topics, historical milestones,
-            guided missions and paths, SVG Research Graph navigation, shortest-path routes, and the graph JSON API.
+            guided missions and paths, SVG Research Graph navigation, shortest-path routes, and the live JSON API directly below.
           </p>
           <div class="lab-actions" style="flex-wrap: wrap; gap: 0.5rem;">
             <a class="lab-button" href="https://abhrankan.duckdns.org/crypto-api/factordb/graph">Graph navigator</a>
@@ -1021,7 +1021,95 @@
             <a class="lab-button lab-button--secondary" href="/crypto-api/factordb/workspaces">Research workspaces</a>
             <a class="lab-button lab-button--secondary" href="/crypto-api/factordb/map">Knowledge map</a>
           </div>
-          <pre class="lab-code" aria-live="polite">v0.33.0 · Graph Navigator · Weighted Path Finder · /v1/factordb/graph JSON API · Zero-JS SVG neighborhood &amp; route diagrams.</pre>
+
+          <section id="graph-explorer" class="graph-explorer" aria-labelledby="graph-explorer-heading">
+            <div class="graph-explorer-bar">
+              <div>
+                <h3 id="graph-explorer-heading" class="graph-explorer-title">Interactive Research Graph Explorer</h3>
+                <p class="graph-explorer-subtitle">Powered by <code>GET /crypto-api/v1/factordb/graph</code></p>
+              </div>
+              <div class="graph-switchers">
+                <div class="graph-mode-tabs" role="tablist" aria-label="Research Graph exploration mode">
+                  <button id="graph-tab-catalog" class="graph-tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="graph-controls-catalog" data-graph-mode="catalog">Catalog</button>
+                  <button id="graph-tab-node" class="graph-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="graph-controls-node" data-graph-mode="node">Node neighborhood</button>
+                  <button id="graph-tab-path" class="graph-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="graph-controls-path" data-graph-mode="path">Path finder</button>
+                </div>
+                <div class="graph-level-switch" role="group" aria-label="Adaptive difficulty level">
+                  <button type="button" class="graph-level-btn" data-graph-level="beginner" aria-pressed="false">Beginner</button>
+                  <button type="button" class="graph-level-btn is-active" data-graph-level="intermediate" aria-pressed="true">Intermediate</button>
+                  <button type="button" class="graph-level-btn" data-graph-level="advanced" aria-pressed="false">Advanced</button>
+                </div>
+              </div>
+            </div>
+
+            <form id="graph-explorer-form" class="lab-form">
+              <div id="graph-controls-catalog" class="graph-mode-panel" role="tabpanel" aria-labelledby="graph-tab-catalog">
+                <div class="graph-inputs-row">
+                  <label for="graph-category">
+                    Category filter
+                    <select id="graph-category" name="category">
+                      <option value="all">All categories</option>
+                      <option value="workbench" selected>Workbenches</option>
+                      <option value="topic">Topics</option>
+                      <option value="method">Methods</option>
+                      <option value="record">Records</option>
+                      <option value="guide">Guides</option>
+                      <option value="mission">Missions</option>
+                      <option value="track">Tracks</option>
+                    </select>
+                  </label>
+                  <label for="graph-limit">
+                    Max items
+                    <input id="graph-limit" name="limit" type="number" min="1" max="500" value="12">
+                  </label>
+                </div>
+              </div>
+
+              <div id="graph-controls-node" class="graph-mode-panel" role="tabpanel" aria-labelledby="graph-tab-node" hidden>
+                <label for="graph-node-input">
+                  Node ID
+                  <input id="graph-node-input" name="node" type="text" placeholder="e.g. workbench:gnfs, topic:ecm, track:foundations">
+                </label>
+                <div class="graph-presets" aria-label="Sample graph nodes">
+                  <span class="graph-presets-label">Try node:</span>
+                  <button type="button" class="graph-preset-btn" data-graph-preset-node="workbench:gnfs">workbench:gnfs</button>
+                  <button type="button" class="graph-preset-btn" data-graph-preset-node="topic:ecm">topic:ecm</button>
+                  <button type="button" class="graph-preset-btn" data-graph-preset-node="track:foundations">track:foundations</button>
+                  <button type="button" class="graph-preset-btn" data-graph-preset-node="guide:rsa">guide:rsa</button>
+                </div>
+              </div>
+
+              <div id="graph-controls-path" class="graph-mode-panel" role="tabpanel" aria-labelledby="graph-tab-path" hidden>
+                <div class="graph-inputs-row graph-inputs-row--path">
+                  <label for="graph-from-input">
+                    From node ID
+                    <input id="graph-from-input" name="from" type="text" placeholder="e.g. track:foundations">
+                  </label>
+                  <label for="graph-to-input">
+                    To node ID
+                    <input id="graph-to-input" name="to" type="text" placeholder="e.g. record:RSA-155">
+                  </label>
+                  <div class="graph-swap-wrap">
+                    <button id="graph-swap-btn" class="lab-button lab-button--secondary" type="button" title="Swap origin and destination nodes">Swap</button>
+                  </div>
+                </div>
+                <div class="graph-presets" aria-label="Sample graph paths">
+                  <span class="graph-presets-label">Try route:</span>
+                  <button type="button" class="graph-preset-btn" data-graph-preset-from="track:foundations" data-graph-preset-to="record:RSA-155">track:foundations → record:RSA-155</button>
+                  <button type="button" class="graph-preset-btn" data-graph-preset-from="method:pm1" data-graph-preset-to="workbench:cunningham">method:pm1 → workbench:cunningham</button>
+                </div>
+              </div>
+
+              <div class="lab-actions graph-form-actions">
+                <button id="graph-run-btn" class="lab-button" type="submit">Explore graph</button>
+                <button id="graph-reset-btn" class="lab-button lab-button--secondary" type="button">Reset</button>
+                <a id="graph-ssr-link" class="lab-button lab-button--secondary" href="https://abhrankan.duckdns.org/crypto-api/factordb/graph">Open SVG navigator</a>
+              </div>
+            </form>
+
+            <div id="graph-status" class="lab-result graph-status" role="status" aria-live="polite">Choose Catalog, Node neighborhood, or Path finder and click Explore graph to query /crypto-api/v1/factordb/graph.</div>
+            <div id="graph-view" class="graph-view"></div>
+          </section>
         </article>
 
         <article class="lab-panel lab-panel--wide" data-lab-category="system" aria-labelledby="snapshot-title">
