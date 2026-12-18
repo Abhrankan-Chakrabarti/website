@@ -255,6 +255,7 @@ test.describe('Lab Research Graph Explorer (Phase 14.1)', () => {
     await page.selectOption('#graph-category', 'workbench');
     await page.click('#graph-run-btn');
     await expect(page.locator('#graph-status')).toContainText('Loaded catalog view (level=intermediate');
+    await expect(page.locator('#graph-run-btn')).toHaveText('Explore graph');
     await expect(page.locator('#graph-view')).toContainText('General Number Field Sieve (GNFS)');
 
     // 2. Click a returned node card to enter Node neighborhood mode

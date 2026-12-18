@@ -259,9 +259,11 @@ function endpoint(path) {
 
 function setBusy(button, isBusy, label) {
   button.disabled = isBusy;
-  if (label) {
+  if (isBusy && label) {
     button.dataset.idleLabel ||= button.textContent;
-    button.textContent = isBusy ? label : button.dataset.idleLabel;
+    button.textContent = label;
+  } else if (!isBusy && button.dataset.idleLabel) {
+    button.textContent = button.dataset.idleLabel;
   }
 }
 
