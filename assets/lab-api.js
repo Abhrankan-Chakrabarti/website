@@ -3525,6 +3525,7 @@ function initResearchGraphExplorer() {
     if (state.mode === "node") {
       const nodeVal = nodeInput?.value.trim() || "";
       if (!nodeVal) {
+        clearTelemetry(statusEl);
         viewEl.replaceChildren();
         setStatus("Enter a node ID (for example workbench:gnfs) before exploring.", "error");
         nodeInput?.focus();
@@ -3535,6 +3536,7 @@ function initResearchGraphExplorer() {
       const fromVal = fromInput?.value.trim() || "";
       const toVal = toInput?.value.trim() || "";
       if (!fromVal || !toVal) {
+        clearTelemetry(statusEl);
         viewEl.replaceChildren();
         setStatus("Enter both From node ID and To node ID to solve a research path.", "error");
         (fromVal ? toInput : fromInput)?.focus();
@@ -3633,6 +3635,7 @@ function initResearchGraphExplorer() {
     if (toInput) toInput.value = "";
     setMode("catalog");
     setLevel("intermediate", false);
+    clearTelemetry(statusEl);
     viewEl.replaceChildren();
     setStatus(defaultStatus, "idle");
   });

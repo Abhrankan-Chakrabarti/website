@@ -293,6 +293,7 @@ test.describe('Lab Research Graph Explorer (Phase 14.1)', () => {
     await expect(page.locator('#graph-status')).toContainText('Loaded path view');
     await expect(page.locator('#graph-view')).toContainText('Route found');
     await expect(page.locator('#graph-view')).toContainText('Total score:');
+    await expect(page.locator('#graph-explorer .lab-telemetry')).toHaveCount(1);
 
     await page.click('#graph-swap-btn');
     await expect(page.locator('#graph-from-input')).toHaveValue('record:RSA-155');
@@ -302,6 +303,7 @@ test.describe('Lab Research Graph Explorer (Phase 14.1)', () => {
     await expect(page.locator('#graph-tab-catalog')).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('.graph-level-btn[data-graph-level="intermediate"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#graph-view')).toBeEmpty();
+    await expect(page.locator('#graph-explorer .lab-telemetry')).toHaveCount(0);
 
     expect(pageErrors).toEqual([]);
   });
