@@ -1,5 +1,14 @@
 # Releases
 
+### [foxmath v0.23.0] — 2026-12-18
+
+**Phase 13 Research Graph Integration (`foxmath` × `crypto-lab v0.33.0`).**
+
+#### Added
+- Added pure-stdlib typed Research Graph Python client (`factordb_graph`, `factordb_graph_catalog`, `factordb_graph_node`, `factordb_graph_path`, `format_factordb_graph`) targeting `crypto-lab` `GET /v1/factordb/graph`.
+- Added `foxmath graph` CLI command and `foxmath-graph` entry point supporting catalog, node, and path exploration (`--json` and human-readable views).
+- Added structured FactorDB exceptions (`FactorDbBadRequestError`, `FactorDbNotFoundError`, `FactorDbTimeoutError`, `FactorDbConnectionError`, `FactorDbResponseError`) inheriting from `FactorDbError(RuntimeError)`.
+
 ### [crypto-lab v0.33.0] — 2026-12-17
 
 **Phase 12.3 Research Graph Visualization.**
