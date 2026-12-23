@@ -38,7 +38,7 @@
             <article class="project-card">
                 <h3>stverify</h3>
                 <p class="project-summary">
-                    Zero-bloat parallel cryptographic signer and integrity verifier for <code>.safetensors</code> model weights in multi-tenant GPU enclaves.
+                    Parallel Ed25519/SHA-256 signer and verifier for <code>.safetensors</code> model weights in multi-tenant GPU enclaves.
                 </p>
                 <div class="project-links">
                     <a href="https://github.com/foxhackerzdevs/stverify" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -50,9 +50,6 @@
                     <span>Rust</span>
                     <span>Cryptography</span>
                     <span>Ed25519</span>
-                    <span>SHA-256</span>
-                    <span>Rayon</span>
-                    <span>Kubernetes</span>
                     <span>Confidential Computing</span>
                 </div>
             </article>
@@ -60,7 +57,7 @@
             <article class="project-card">
                 <h3>enclave-xdp</h3>
                 <p class="project-summary">
-                    Zero-copy eBPF/XDP pod egress guard and RoCEv2 (UDP/4791) anomaly monitor for sovereign AI factories and multi-tenant GPU enclaves.
+                    eBPF/XDP pod egress guard and RoCEv2 anomaly monitor for sovereign AI clusters.
                 </p>
                 <div class="project-links">
                     <a href="https://github.com/foxhackerzdevs/enclave-xdp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -70,18 +67,15 @@
                 <div class="project-tags">
                     <span>eBPF</span>
                     <span>XDP</span>
-                    <span>C</span>
-                    <span>Go</span>
                     <span>RoCEv2</span>
-                    <span>InfiniBand</span>
-                    <span>Kubernetes DaemonSet</span>
+                    <span>Kubernetes</span>
                 </div>
             </article>
 
             <article class="project-card">
                 <h3>spdm-attest</h3>
                 <p class="project-summary">
-                    Hardware-rooted PCIe SPDM 1.2/1.3 measurement quote and responder certificate verifier for Confidential GPU enclaves.
+                    PCIe SPDM 1.2/1.3 measurement and certificate verifier for confidential GPU enclaves.
                 </p>
                 <div class="project-links">
                     <a href="https://github.com/foxhackerzdevs/spdm-attest" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -92,11 +86,8 @@
                 </div>
                 <div class="project-tags">
                     <span>Rust</span>
-                    <span>SPDM 1.2/1.3</span>
+                    <span>SPDM</span>
                     <span>PCIe</span>
-                    <span>NIST P-384</span>
-                    <span>X.509 / DICE</span>
-                    <span>Confidential Computing</span>
                     <span>Hardware Attestation</span>
                 </div>
             </article>
@@ -104,7 +95,7 @@
             <article class="project-card">
                 <h3>sovereign-ai-guard</h3>
                 <p class="project-summary">
-                    Unified Kubernetes Helm v3 deployment stack &amp; Mutating Admission Webhook tying together <code>spdm-attest</code> (Layer 1/2), <code>enclave-xdp</code> (Layer 3), and <code>stverify</code> (Layer 4) for confidential GPU clusters.
+                    Helm chart and MutatingWebhook that ties together SPDM attestation, XDP network policy, and safetensors verification for confidential GPU clusters.
                 </p>
                 <div class="project-links">
                     <a href="https://github.com/foxhackerzdevs/sovereign-ai-guard" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -114,10 +105,8 @@
                 </div>
                 <div class="project-tags">
                     <span>Kubernetes</span>
-                    <span>Helm v3</span>
+                    <span>Helm</span>
                     <span>Zero-Trust</span>
-                    <span>eBPF/XDP</span>
-                    <span>SPDM</span>
                     <span>Confidential Computing</span>
                 </div>
             </article>
@@ -303,7 +292,7 @@
             <article class="project-card">
                 <h3>lab-api</h3>
                 <p class="project-summary">
-                    Self-hosted Rust API and unified Number Theory Explorer for arithmetic functions, bounded factorisation, deep-linked permalinks, authenticated host snapshots, and schema-driven database exploration.
+                    Self-hosted Rust API and Number Theory Explorer for arithmetic functions, bounded factorisation, deep-linked permalinks, authenticated host snapshots, and schema-driven database exploration.
                 </p>
                 <div class="project-links">
                     <a href="https://github.com/Abhrankan-Chakrabarti/lab-api" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -315,7 +304,6 @@
                     <span>Axum</span>
                     <span>Tokio</span>
                     <span>API</span>
-                    <span>School Portal</span>
                     <span>Number Theory</span>
                     <span>Linux</span>
                 </div>
@@ -324,7 +312,7 @@
             <article class="project-card">
                 <h3>FoxMath</h3>
                 <p class="project-summary">
-                    v0.23.0 zero-dependency Python CLI &amp; library for number theory, cryptography, and FactorDB Research Graph exploration (<code>foxmath graph</code>) paired with <code>crypto-lab</code> v0.33.0: typed Research Graph client, Shanks's SQUFOF, Quadratic Sieve, Lenstra ECM, Lucas-Lehmer Mersenne tests, RSA &amp; Diffie-Hellman cryptosystems, BSGS discrete log, Tonelli-Shanks, Weierstrass elliptic curves, CRT, and interactive REPL.
+                    Zero-dependency Python CLI and library (v0.23.0) for number theory, educational cryptography, and FactorDB Research Graph exploration, paired with crypto-lab.
                 </p>
                 <div class="project-links">
                     <a href="https://github.com/Abhrankan-Chakrabarti/foxmath" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -335,17 +323,9 @@
                 <div class="project-tags">
                     <span>Python</span>
                     <span>PyPI</span>
-                    <span>v0.23.0</span>
                     <span>CLI</span>
-                    <span>Research Graph</span>
                     <span>FactorDB</span>
-                    <span>Mersenne</span>
-                    <span>RSA</span>
-                    <span>Diffie-Hellman</span>
-                    <span>Fermat</span>
-                    <span>REPL</span>
                     <span>Number Theory</span>
-                    <span>Elliptic Curves</span>
                     <span>Cryptography</span>
                 </div>
             </article>
@@ -353,7 +333,7 @@
             <article class="project-card">
                 <h3>crypto-lab</h3>
                 <p class="project-summary">
-                    v0.33.0 self-hosted Rust/Axum platform with 116 live route declarations across cryptographic primitives, factorization methods, FactorDB persistence and analytics, adaptive learning tracks, research workbenches, and zero-JS SVG Research Graph visualizations. Includes Navigator, weighted Path Finder, and Graph JSON API alongside QS, ECM, Dixon, SQUFOF, Pollard p−1, Mersenne/Lucas–Lehmer, RSA/Diffie–Hellman, and elliptic curves.
+                    Self-hosted Rust/Axum platform (v0.33.0) for cryptographic primitives, factorization methods, FactorDB persistence, adaptive learning tracks, research workbenches, and SVG Research Graph visualizations.
                 </p>
                 <div class="project-links">
                     <a href="https://github.com/foxhackerzdevs/crypto-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -367,17 +347,10 @@
                 <div class="project-tags">
                     <span>Rust</span>
                     <span>Axum</span>
-                    <span>v0.33.0</span>
-                    <span>Factorization</span>
                     <span>FactorDB</span>
                     <span>Research Graph</span>
-                    <span>SVG</span>
-                    <span>Mersenne</span>
                     <span>Number Theory</span>
                     <span>Cryptography</span>
-                    <span>Elliptic Curves</span>
-                    <span>WebSockets</span>
-                    <span>ARM64</span>
                 </div>
             </article>
 
