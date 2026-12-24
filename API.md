@@ -837,6 +837,8 @@ other long-lived secrets. Examples use throwaway strings only.
 https://abhrankan.duckdns.org/crypto-api/health
 https://abhrankan.duckdns.org/crypto-api/v1/info
 https://abhrankan.duckdns.org/crypto-api/v1/math/legendre
+https://abhrankan.duckdns.org/crypto-api/v1/math/jacobi
+https://abhrankan.duckdns.org/crypto-api/v1/math/solovay
 https://abhrankan.duckdns.org/crypto-api/v1/math/sqrtmod
 https://abhrankan.duckdns.org/crypto-api/v1/math/factor
 https://abhrankan.duckdns.org/crypto-api/v1/math/totient
@@ -845,11 +847,28 @@ https://abhrankan.duckdns.org/crypto-api/v1/math/dlog
 https://abhrankan.duckdns.org/crypto-api/v1/math/mobius
 https://abhrankan.duckdns.org/crypto-api/v1/math/sigma
 https://abhrankan.duckdns.org/crypto-api/v1/math/tau
+https://abhrankan.duckdns.org/crypto-api/v1/math/arith
 https://abhrankan.duckdns.org/crypto-api/v1/math/crt
 https://abhrankan.duckdns.org/crypto-api/v1/math/cf
 https://abhrankan.duckdns.org/crypto-api/v1/math/ecadd
 https://abhrankan.duckdns.org/crypto-api/v1/math/ecmul
 https://abhrankan.duckdns.org/crypto-api/v1/math/challenge
+https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/keygen
+https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/encrypt
+https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/decrypt
+https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/crack
+https://abhrankan.duckdns.org/crypto-api/v1/math/dh/keygen
+https://abhrankan.duckdns.org/crypto-api/v1/math/dh/derive
+https://abhrankan.duckdns.org/crypto-api/v1/math/dh/crack
+https://abhrankan.duckdns.org/crypto-api/v1/math/fermat
+https://abhrankan.duckdns.org/crypto-api/v1/math/chamber/ws
+https://abhrankan.duckdns.org/crypto-api/v1/math/mersenne
+https://abhrankan.duckdns.org/crypto-api/v1/math/perfect
+https://abhrankan.duckdns.org/crypto-api/v1/math/pm1
+https://abhrankan.duckdns.org/crypto-api/v1/math/ecm
+https://abhrankan.duckdns.org/crypto-api/v1/math/dixon
+https://abhrankan.duckdns.org/crypto-api/v1/math/qs
+https://abhrankan.duckdns.org/crypto-api/v1/math/squfof
 https://abhrankan.duckdns.org/crypto-api/v1/hash
 https://abhrankan.duckdns.org/crypto-api/v1/hmac
 https://abhrankan.duckdns.org/crypto-api/v1/hmac/verify
@@ -857,6 +876,8 @@ https://abhrankan.duckdns.org/crypto-api/v1/hmac/verify
 http://127.0.0.1:8089/health
 http://127.0.0.1:8089/v1/info
 http://127.0.0.1:8089/v1/math/legendre
+http://127.0.0.1:8089/v1/math/jacobi
+http://127.0.0.1:8089/v1/math/solovay
 http://127.0.0.1:8089/v1/math/sqrtmod
 http://127.0.0.1:8089/v1/math/factor
 http://127.0.0.1:8089/v1/math/totient
@@ -865,11 +886,28 @@ http://127.0.0.1:8089/v1/math/dlog
 http://127.0.0.1:8089/v1/math/mobius
 http://127.0.0.1:8089/v1/math/sigma
 http://127.0.0.1:8089/v1/math/tau
+http://127.0.0.1:8089/v1/math/arith
 http://127.0.0.1:8089/v1/math/crt
 http://127.0.0.1:8089/v1/math/cf
 http://127.0.0.1:8089/v1/math/ecadd
 http://127.0.0.1:8089/v1/math/ecmul
 http://127.0.0.1:8089/v1/math/challenge
+http://127.0.0.1:8089/v1/math/rsa/keygen
+http://127.0.0.1:8089/v1/math/rsa/encrypt
+http://127.0.0.1:8089/v1/math/rsa/decrypt
+http://127.0.0.1:8089/v1/math/rsa/crack
+http://127.0.0.1:8089/v1/math/dh/keygen
+http://127.0.0.1:8089/v1/math/dh/derive
+http://127.0.0.1:8089/v1/math/dh/crack
+http://127.0.0.1:8089/v1/math/fermat
+http://127.0.0.1:8089/v1/math/chamber/ws
+http://127.0.0.1:8089/v1/math/mersenne
+http://127.0.0.1:8089/v1/math/perfect
+http://127.0.0.1:8089/v1/math/pm1
+http://127.0.0.1:8089/v1/math/ecm
+http://127.0.0.1:8089/v1/math/dixon
+http://127.0.0.1:8089/v1/math/qs
+http://127.0.0.1:8089/v1/math/squfof
 http://127.0.0.1:8089/v1/hash
 http://127.0.0.1:8089/v1/hmac
 http://127.0.0.1:8089/v1/hmac/verify
@@ -882,6 +920,8 @@ http://127.0.0.1:8089/v1/hmac/verify
 | `GET /crypto-api/health` | None |
 | `GET /crypto-api/v1/info` | None |
 | `GET, POST /crypto-api/v1/math/legendre` | None |
+| `GET, POST /crypto-api/v1/math/jacobi` | None |
+| `GET, POST /crypto-api/v1/math/solovay` | None |
 | `GET, POST /crypto-api/v1/math/sqrtmod` | None |
 | `GET, POST /crypto-api/v1/math/factor` | None |
 | `GET, POST /crypto-api/v1/math/totient` | None |
@@ -890,6 +930,7 @@ http://127.0.0.1:8089/v1/hmac/verify
 | `GET, POST /crypto-api/v1/math/mobius` | None |
 | `GET, POST /crypto-api/v1/math/sigma` | None |
 | `GET, POST /crypto-api/v1/math/tau` | None |
+| `GET, POST /crypto-api/v1/math/arith` | None |
 | `GET, POST /crypto-api/v1/math/crt` | None |
 | `GET, POST /crypto-api/v1/math/cf` | None |
 | `GET, POST /crypto-api/v1/math/ecadd` | None |
@@ -902,6 +943,15 @@ http://127.0.0.1:8089/v1/hmac/verify
 | `GET, POST /crypto-api/v1/math/dh/keygen` | None |
 | `GET, POST /crypto-api/v1/math/dh/derive` | None |
 | `GET, POST /crypto-api/v1/math/dh/crack` | None |
+| `GET, POST /crypto-api/v1/math/fermat` | None |
+| `GET /crypto-api/v1/math/chamber/ws` | None |
+| `GET, POST /crypto-api/v1/math/mersenne` | None |
+| `GET, POST /crypto-api/v1/math/perfect` | None |
+| `GET, POST /crypto-api/v1/math/pm1` | None |
+| `GET, POST /crypto-api/v1/math/ecm` | None |
+| `GET, POST /crypto-api/v1/math/dixon` | None |
+| `GET, POST /crypto-api/v1/math/qs` | None |
+| `GET, POST /crypto-api/v1/math/squfof` | None |
 | `POST /crypto-api/v1/hash` | Nginx Basic Auth |
 | `POST /crypto-api/v1/hmac` | Nginx Basic Auth |
 | `POST /crypto-api/v1/hmac/verify` | Nginx Basic Auth |
@@ -996,29 +1046,55 @@ Public server-rendered FactorDB routes:
 /crypto-api/factordb
 /crypto-api/factordb/dashboard
 /crypto-api/factordb/highlights
+/crypto-api/factordb/recent
+/crypto-api/factordb/partially-factored
+/crypto-api/factordb/completions
+/crypto-api/factordb/largest
+/crypto-api/factordb/random
+/crypto-api/factordb/methods
 /crypto-api/factordb/collections
-/crypto-api/factordb/topics
+/crypto-api/factordb/collections/:slug
 /crypto-api/factordb/workspaces
-/crypto-api/factordb/workspaces/gnfs
-/crypto-api/factordb/workspaces/ecm
-/crypto-api/factordb/workspaces/rsa
+/crypto-api/factordb/workspaces/:slug
 /crypto-api/factordb/workbench/:slug
 /crypto-api/factordb/tracks
 /crypto-api/factordb/tracks/:slug
+/crypto-api/factordb/topics
+/crypto-api/factordb/topics/:slug
 /crypto-api/factordb/learn
 /crypto-api/factordb/learn/advanced
 /crypto-api/factordb/timeline
 /crypto-api/factordb/compare
+/crypto-api/factordb/explore/which-algorithm
+/crypto-api/factordb/explore/recommend
+/crypto-api/factordb/explore/journey
+/crypto-api/factordb/guides
+/crypto-api/factordb/guides/:slug
 /crypto-api/factordb/missions
 /crypto-api/factordb/paths
 /crypto-api/factordb/map
 /crypto-api/factordb/graph
 /crypto-api/factordb/graph/path
-/crypto-api/factordb/explore/which-algorithm
-/crypto-api/factordb/explore/recommend
-/crypto-api/factordb/explore/journey
-/crypto-api/factordb/guides
+/crypto-api/factordb/method/:method
+/crypto-api/factordb/history/:n
+/crypto-api/factordb/:n
 ```
+
+#### Research Graph JSON API (`/v1/factordb/graph`)
+
+Returns deterministic JSON representations of the FactorDB Research Graph in catalog, node neighborhood, or shortest-path mode.
+
+- **Method**: `GET /crypto-api/v1/factordb/graph` (unauthenticated, rate-limited under the public FactorDB Nginx block)
+- **Query parameters**:
+  - `category` (string, optional): filter catalog nodes by category — `workbench`, `topic`, `method`, `record`, `guide`, `mission`, `track`, or `all` (aliases such as plural forms and `workspace`/`workspaces` are accepted).
+  - `level` (string, optional, default: `intermediate`): recommendation difficulty (`beginner`, `intermediate`, `advanced`).
+  - `node` (string, optional): inspect a single node's neighborhood (e.g., `topic:ecm`, `workbench:gnfs`).
+  - `from`, `to` (strings, optional): compute a path between two graph nodes (both are required together, e.g., `from=track:foundations&to=record:RSA-155`).
+  - `limit` (integer, optional): edge cap clamped to `[1, 500]`.
+- **Status codes**:
+  - `200 OK` — graph payload returned for catalog, node, or path mode.
+  - `400 Bad Request` — unknown `category`, or only one of `from`/`to` supplied.
+  - `404 Not Found` — unknown or empty `node`, `from`, or `to` identifier.
 
 ### Application information
 

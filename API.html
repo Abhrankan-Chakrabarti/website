@@ -1039,6 +1039,8 @@ other long-lived secrets. Examples use throwaway strings only.</p>
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://abhrankan.duckdns.org/crypto-api/health
 https://abhrankan.duckdns.org/crypto-api/v1/info
 https://abhrankan.duckdns.org/crypto-api/v1/math/legendre
+https://abhrankan.duckdns.org/crypto-api/v1/math/jacobi
+https://abhrankan.duckdns.org/crypto-api/v1/math/solovay
 https://abhrankan.duckdns.org/crypto-api/v1/math/sqrtmod
 https://abhrankan.duckdns.org/crypto-api/v1/math/factor
 https://abhrankan.duckdns.org/crypto-api/v1/math/totient
@@ -1047,11 +1049,28 @@ https://abhrankan.duckdns.org/crypto-api/v1/math/dlog
 https://abhrankan.duckdns.org/crypto-api/v1/math/mobius
 https://abhrankan.duckdns.org/crypto-api/v1/math/sigma
 https://abhrankan.duckdns.org/crypto-api/v1/math/tau
+https://abhrankan.duckdns.org/crypto-api/v1/math/arith
 https://abhrankan.duckdns.org/crypto-api/v1/math/crt
 https://abhrankan.duckdns.org/crypto-api/v1/math/cf
 https://abhrankan.duckdns.org/crypto-api/v1/math/ecadd
 https://abhrankan.duckdns.org/crypto-api/v1/math/ecmul
 https://abhrankan.duckdns.org/crypto-api/v1/math/challenge
+https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/keygen
+https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/encrypt
+https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/decrypt
+https://abhrankan.duckdns.org/crypto-api/v1/math/rsa/crack
+https://abhrankan.duckdns.org/crypto-api/v1/math/dh/keygen
+https://abhrankan.duckdns.org/crypto-api/v1/math/dh/derive
+https://abhrankan.duckdns.org/crypto-api/v1/math/dh/crack
+https://abhrankan.duckdns.org/crypto-api/v1/math/fermat
+https://abhrankan.duckdns.org/crypto-api/v1/math/chamber/ws
+https://abhrankan.duckdns.org/crypto-api/v1/math/mersenne
+https://abhrankan.duckdns.org/crypto-api/v1/math/perfect
+https://abhrankan.duckdns.org/crypto-api/v1/math/pm1
+https://abhrankan.duckdns.org/crypto-api/v1/math/ecm
+https://abhrankan.duckdns.org/crypto-api/v1/math/dixon
+https://abhrankan.duckdns.org/crypto-api/v1/math/qs
+https://abhrankan.duckdns.org/crypto-api/v1/math/squfof
 https://abhrankan.duckdns.org/crypto-api/v1/hash
 https://abhrankan.duckdns.org/crypto-api/v1/hmac
 https://abhrankan.duckdns.org/crypto-api/v1/hmac/verify
@@ -1059,6 +1078,8 @@ https://abhrankan.duckdns.org/crypto-api/v1/hmac/verify
 http://127.0.0.1:8089/health
 http://127.0.0.1:8089/v1/info
 http://127.0.0.1:8089/v1/math/legendre
+http://127.0.0.1:8089/v1/math/jacobi
+http://127.0.0.1:8089/v1/math/solovay
 http://127.0.0.1:8089/v1/math/sqrtmod
 http://127.0.0.1:8089/v1/math/factor
 http://127.0.0.1:8089/v1/math/totient
@@ -1067,11 +1088,28 @@ http://127.0.0.1:8089/v1/math/dlog
 http://127.0.0.1:8089/v1/math/mobius
 http://127.0.0.1:8089/v1/math/sigma
 http://127.0.0.1:8089/v1/math/tau
+http://127.0.0.1:8089/v1/math/arith
 http://127.0.0.1:8089/v1/math/crt
 http://127.0.0.1:8089/v1/math/cf
 http://127.0.0.1:8089/v1/math/ecadd
 http://127.0.0.1:8089/v1/math/ecmul
 http://127.0.0.1:8089/v1/math/challenge
+http://127.0.0.1:8089/v1/math/rsa/keygen
+http://127.0.0.1:8089/v1/math/rsa/encrypt
+http://127.0.0.1:8089/v1/math/rsa/decrypt
+http://127.0.0.1:8089/v1/math/rsa/crack
+http://127.0.0.1:8089/v1/math/dh/keygen
+http://127.0.0.1:8089/v1/math/dh/derive
+http://127.0.0.1:8089/v1/math/dh/crack
+http://127.0.0.1:8089/v1/math/fermat
+http://127.0.0.1:8089/v1/math/chamber/ws
+http://127.0.0.1:8089/v1/math/mersenne
+http://127.0.0.1:8089/v1/math/perfect
+http://127.0.0.1:8089/v1/math/pm1
+http://127.0.0.1:8089/v1/math/ecm
+http://127.0.0.1:8089/v1/math/dixon
+http://127.0.0.1:8089/v1/math/qs
+http://127.0.0.1:8089/v1/math/squfof
 http://127.0.0.1:8089/v1/hash
 http://127.0.0.1:8089/v1/hmac
 http://127.0.0.1:8089/v1/hmac/verify
@@ -1097,6 +1135,14 @@ http://127.0.0.1:8089/v1/hmac/verify
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/legendre</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/jacobi</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/solovay</code></td>
       <td>None</td>
     </tr>
     <tr>
@@ -1129,6 +1175,10 @@ http://127.0.0.1:8089/v1/hmac/verify
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/tau</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/arith</code></td>
       <td>None</td>
     </tr>
     <tr>
@@ -1177,6 +1227,42 @@ http://127.0.0.1:8089/v1/hmac/verify
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/dh/crack</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/fermat</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET /crypto-api/v1/math/chamber/ws</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/mersenne</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/perfect</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/pm1</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/ecm</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/dixon</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/qs</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/squfof</code></td>
       <td>None</td>
     </tr>
     <tr>
@@ -1378,29 +1464,63 @@ POST /crypto-api/v1/factordb/improve
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/crypto-api/factordb
 /crypto-api/factordb/dashboard
 /crypto-api/factordb/highlights
+/crypto-api/factordb/recent
+/crypto-api/factordb/partially-factored
+/crypto-api/factordb/completions
+/crypto-api/factordb/largest
+/crypto-api/factordb/random
+/crypto-api/factordb/methods
 /crypto-api/factordb/collections
-/crypto-api/factordb/topics
+/crypto-api/factordb/collections/:slug
 /crypto-api/factordb/workspaces
-/crypto-api/factordb/workspaces/gnfs
-/crypto-api/factordb/workspaces/ecm
-/crypto-api/factordb/workspaces/rsa
+/crypto-api/factordb/workspaces/:slug
 /crypto-api/factordb/workbench/:slug
 /crypto-api/factordb/tracks
 /crypto-api/factordb/tracks/:slug
+/crypto-api/factordb/topics
+/crypto-api/factordb/topics/:slug
 /crypto-api/factordb/learn
 /crypto-api/factordb/learn/advanced
 /crypto-api/factordb/timeline
 /crypto-api/factordb/compare
+/crypto-api/factordb/explore/which-algorithm
+/crypto-api/factordb/explore/recommend
+/crypto-api/factordb/explore/journey
+/crypto-api/factordb/guides
+/crypto-api/factordb/guides/:slug
 /crypto-api/factordb/missions
 /crypto-api/factordb/paths
 /crypto-api/factordb/map
 /crypto-api/factordb/graph
 /crypto-api/factordb/graph/path
-/crypto-api/factordb/explore/which-algorithm
-/crypto-api/factordb/explore/recommend
-/crypto-api/factordb/explore/journey
-/crypto-api/factordb/guides
+/crypto-api/factordb/method/:method
+/crypto-api/factordb/history/:n
+/crypto-api/factordb/:n
 </code></pre></div></div>
+
+<h4 id="research-graph-json-api-v1factordbgraph">Research Graph JSON API (<code class="language-plaintext highlighter-rouge">/v1/factordb/graph</code>)</h4>
+
+<p>Returns deterministic JSON representations of the FactorDB Research Graph in catalog, node neighborhood, or shortest-path mode.</p>
+
+<ul>
+  <li><strong>Method</strong>: <code class="language-plaintext highlighter-rouge">GET /crypto-api/v1/factordb/graph</code> (unauthenticated, rate-limited under the public FactorDB Nginx block)</li>
+  <li><strong>Query parameters</strong>:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">category</code> (string, optional): filter catalog nodes by category — <code class="language-plaintext highlighter-rouge">workbench</code>, <code class="language-plaintext highlighter-rouge">topic</code>, <code class="language-plaintext highlighter-rouge">method</code>, <code class="language-plaintext highlighter-rouge">record</code>, <code class="language-plaintext highlighter-rouge">guide</code>, <code class="language-plaintext highlighter-rouge">mission</code>, <code class="language-plaintext highlighter-rouge">track</code>, or <code class="language-plaintext highlighter-rouge">all</code> (aliases such as plural forms and <code class="language-plaintext highlighter-rouge">workspace</code>/<code class="language-plaintext highlighter-rouge">workspaces</code> are accepted).</li>
+      <li><code class="language-plaintext highlighter-rouge">level</code> (string, optional, default: <code class="language-plaintext highlighter-rouge">intermediate</code>): recommendation difficulty (<code class="language-plaintext highlighter-rouge">beginner</code>, <code class="language-plaintext highlighter-rouge">intermediate</code>, <code class="language-plaintext highlighter-rouge">advanced</code>).</li>
+      <li><code class="language-plaintext highlighter-rouge">node</code> (string, optional): inspect a single node’s neighborhood (e.g., <code class="language-plaintext highlighter-rouge">topic:ecm</code>, <code class="language-plaintext highlighter-rouge">workbench:gnfs</code>).</li>
+      <li><code class="language-plaintext highlighter-rouge">from</code>, <code class="language-plaintext highlighter-rouge">to</code> (strings, optional): compute a path between two graph nodes (both are required together, e.g., <code class="language-plaintext highlighter-rouge">from=track:foundations&amp;to=record:RSA-155</code>).</li>
+      <li><code class="language-plaintext highlighter-rouge">limit</code> (integer, optional): edge cap clamped to <code class="language-plaintext highlighter-rouge">[1, 500]</code>.</li>
+    </ul>
+  </li>
+  <li><strong>Status codes</strong>:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">200 OK</code> — graph payload returned for catalog, node, or path mode.</li>
+      <li><code class="language-plaintext highlighter-rouge">400 Bad Request</code> — unknown <code class="language-plaintext highlighter-rouge">category</code>, or only one of <code class="language-plaintext highlighter-rouge">from</code>/<code class="language-plaintext highlighter-rouge">to</code> supplied.</li>
+      <li><code class="language-plaintext highlighter-rouge">404 Not Found</code> — unknown or empty <code class="language-plaintext highlighter-rouge">node</code>, <code class="language-plaintext highlighter-rouge">from</code>, or <code class="language-plaintext highlighter-rouge">to</code> identifier.</li>
+    </ul>
+  </li>
+</ul>
 
 <h3 id="application-information">Application information</h3>
 
