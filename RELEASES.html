@@ -58,6 +58,13 @@
 
       <h1 id="releases">Releases</h1>
 
+<h3 id="crypto-lab-v0340--2026-12-26">[crypto-lab v0.34.0] — 2026-12-26</h3>
+<p><strong>Williams’s $p + 1$ Factorization.</strong></p>
+<ul>
+  <li>Added public <code class="language-plaintext highlighter-rouge">GET /v1/math/pp1</code> and <code class="language-plaintext highlighter-rouge">POST /v1/math/pp1</code> endpoints using an $O(\log k)$ binary Lucas sequence ladder ($V_k(P, 1) \bmod n$) with overflow-safe <code class="language-plaintext highlighter-rouge">i128</code> modular arithmetic, discriminant checks, and configurable <code class="language-plaintext highlighter-rouge">b1</code>, <code class="language-plaintext highlighter-rouge">p</code>, and <code class="language-plaintext highlighter-rouge">seeds</code> parameters.</li>
+  <li>Matches FoxMath’s <code class="language-plaintext highlighter-rouge">williams_pp1</code> implementation and follows the existing <code class="language-plaintext highlighter-rouge">/v1/math/pm1</code> request/response conventions (118 total method-route entries in <code class="language-plaintext highlighter-rouge">/v1/info</code>, 84 Rust tests passing).</li>
+</ul>
+
 <h3 id="foxmath-v0230--2026-12-18">[foxmath v0.23.0] — 2026-12-18</h3>
 <p><strong>Phase 13 Research Graph Integration (<code class="language-plaintext highlighter-rouge">foxmath</code> × <code class="language-plaintext highlighter-rouge">crypto-lab v0.33.0</code>).</strong></p>
 <ul>

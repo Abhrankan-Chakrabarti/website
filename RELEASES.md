@@ -1,5 +1,13 @@
 # Releases
 
+### [crypto-lab v0.34.0] — 2026-12-26
+
+**Williams's $p + 1$ Factorization.**
+
+#### Added
+- Added public `GET /v1/math/pp1` and `POST /v1/math/pp1` endpoints using an $O(\log k)$ binary Lucas sequence ladder ($V_k(P, 1) \bmod n$) with overflow-safe `i128` modular arithmetic, discriminant checks, and configurable `b1`, `p`, and `seeds` parameters.
+- Matches FoxMath's `williams_pp1` implementation and follows the existing `/v1/math/pm1` request/response conventions (118 total method-route entries in `/v1/info`, 84 Rust tests passing).
+
 ### [foxmath v0.23.0] — 2026-12-18
 
 **Phase 13 Research Graph Integration (`foxmath` × `crypto-lab v0.33.0`).**

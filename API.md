@@ -1110,7 +1110,7 @@ curl -sS https://abhrankan.duckdns.org/crypto-api/v1/info
 {
   "service": "crypto-lab",
   "api": "v1",
-  "version": "0.33.0",
+  "version": "0.34.0",
   "endpoints": [
     "GET /health",
     "GET /v1/info",
