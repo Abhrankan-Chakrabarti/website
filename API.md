@@ -865,6 +865,7 @@ https://abhrankan.duckdns.org/crypto-api/v1/math/chamber/ws
 https://abhrankan.duckdns.org/crypto-api/v1/math/mersenne
 https://abhrankan.duckdns.org/crypto-api/v1/math/perfect
 https://abhrankan.duckdns.org/crypto-api/v1/math/pm1
+https://abhrankan.duckdns.org/crypto-api/v1/math/pp1
 https://abhrankan.duckdns.org/crypto-api/v1/math/ecm
 https://abhrankan.duckdns.org/crypto-api/v1/math/dixon
 https://abhrankan.duckdns.org/crypto-api/v1/math/qs
@@ -904,6 +905,7 @@ http://127.0.0.1:8089/v1/math/chamber/ws
 http://127.0.0.1:8089/v1/math/mersenne
 http://127.0.0.1:8089/v1/math/perfect
 http://127.0.0.1:8089/v1/math/pm1
+http://127.0.0.1:8089/v1/math/pp1
 http://127.0.0.1:8089/v1/math/ecm
 http://127.0.0.1:8089/v1/math/dixon
 http://127.0.0.1:8089/v1/math/qs
@@ -948,6 +950,7 @@ http://127.0.0.1:8089/v1/hmac/verify
 | `GET, POST /crypto-api/v1/math/mersenne` | None |
 | `GET, POST /crypto-api/v1/math/perfect` | None |
 | `GET, POST /crypto-api/v1/math/pm1` | None |
+| `GET, POST /crypto-api/v1/math/pp1` | None |
 | `GET, POST /crypto-api/v1/math/ecm` | None |
 | `GET, POST /crypto-api/v1/math/dixon` | None |
 | `GET, POST /crypto-api/v1/math/qs` | None |
@@ -1011,6 +1014,7 @@ Exact health/info and math prefix matches keep those exploration endpoints publi
 | **Mersenne Primality** | Deterministic Lucas–Lehmer primality test for Mersenne numbers M<sub>p</sub> = 2<sup>p</sup> − 1 (2 ≤ p ≤ 5000) and Euclid–Euler even perfect numbers. Also enumerates known Mersenne primes via `?limit=...`. |
 | **Perfect Numbers** | Euclid–Euler even perfect number verification (σ(n) = 2n) or generation for prime exponent p (2<sup>p−1</sup>(2<sup>p</sup> − 1)). |
 | **Pollard's p − 1** | Two-stage Pollard's $p-1$ algorithm ($B_1, B_2$) for composite integers with smooth prime factors. |
+| **Williams's p + 1** | Williams's $p+1$ algorithm ($B_1$, starting Lucas parameter $P$, seed count) using an $O(\log k)$ binary Lucas ladder. |
 | **Lenstra ECM** | Two-stage Lenstra elliptic curve factorization ($B_1, B_2$) with random Weierstrass curves. |
 | **Dixon's Factorization** | Dixon's random squares integer factorization ($B$-smooth quadratic residues with $\mathbb{F}_2$ Gaussian elimination). |
 | **Quadratic Sieve (QS)** | Quadratic Sieve integer factorization over polynomial sieve array and $\mathbb{F}_2$ Gaussian elimination. |
@@ -1170,6 +1174,8 @@ curl -sS https://abhrankan.duckdns.org/crypto-api/v1/info
     "POST /v1/math/perfect",
     "GET /v1/math/pm1",
     "POST /v1/math/pm1",
+    "GET /v1/math/pp1",
+    "POST /v1/math/pp1",
     "GET /v1/math/ecm",
     "POST /v1/math/ecm",
     "GET /v1/math/dixon",
@@ -1750,6 +1756,45 @@ curl -sS "https://abhrankan.duckdns.org/crypto-api/v1/math/pm1?n=1393429&b1=20&b
   "steps": 8,
   "message": "Found non-trivial factor p = 1009 in Stage 1",
   "elapsed_us": 42
+}
+```
+
+#### Williams's $p+1$ integer factorization (`/v1/math/pp1`)
+
+Executes Williams's $p+1$ algorithm using an $O(\log k)$ binary Lucas sequence ladder ($V_k(P, 1) \bmod n$) to find non-trivial factors of composite integer $n$ when some prime factor $p$ has $p+1$ smooth up to $B_1$. Checks the discriminant $\gcd(P^2 - 4, n)$ before each seed and tries consecutive starting parameters $P, P+1, \dots$ up to `seeds`.
+
+Parameters:
+- `n` (integer, required): composite integer to factor ($n \ge 2$).
+- `b1` (integer, optional, default: 1000): Stage 1 smoothness bound ($2 \le B_1 \le 1\,000\,000$).
+- `p` (integer, optional, default: 3): starting Lucas parameter $P$ ($P \ge 3$).
+- `seeds` (integer, optional, default: 10): maximum Lucas parameters to try ($1 \le \text{seeds} \le 100$).
+
+Errors: `400 Bad Request` if `n` is missing or `< 2`, or if `p < 3`.
+
+```bash
+curl -sS "https://abhrankan.duckdns.org/crypto-api/v1/math/pp1?n=100860553&b1=32&p=3&seeds=10"
+```
+
+```json
+{
+  "n": 100860553,
+  "factor": 10007,
+  "cofactor": 10079,
+  "success": true,
+  "stage": 1,
+  "b1": 32,
+  "p_seed": 9,
+  "seeds_tested": 7,
+  "p_plus_1": 10008,
+  "p_plus_1_factors": [
+    { "prime": 2, "power": 3 },
+    { "prime": 3, "power": 2 },
+    { "prime": 139, "power": 1 }
+  ],
+  "p_plus_1_expression": "2^3 * 3^2 * 139",
+  "steps": 70,
+  "message": "Factor found in Stage 1 with P = 9",
+  "elapsed_us": 51
 }
 ```
 

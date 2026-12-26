@@ -1067,6 +1067,7 @@ https://abhrankan.duckdns.org/crypto-api/v1/math/chamber/ws
 https://abhrankan.duckdns.org/crypto-api/v1/math/mersenne
 https://abhrankan.duckdns.org/crypto-api/v1/math/perfect
 https://abhrankan.duckdns.org/crypto-api/v1/math/pm1
+https://abhrankan.duckdns.org/crypto-api/v1/math/pp1
 https://abhrankan.duckdns.org/crypto-api/v1/math/ecm
 https://abhrankan.duckdns.org/crypto-api/v1/math/dixon
 https://abhrankan.duckdns.org/crypto-api/v1/math/qs
@@ -1106,6 +1107,7 @@ http://127.0.0.1:8089/v1/math/chamber/ws
 http://127.0.0.1:8089/v1/math/mersenne
 http://127.0.0.1:8089/v1/math/perfect
 http://127.0.0.1:8089/v1/math/pm1
+http://127.0.0.1:8089/v1/math/pp1
 http://127.0.0.1:8089/v1/math/ecm
 http://127.0.0.1:8089/v1/math/dixon
 http://127.0.0.1:8089/v1/math/qs
@@ -1247,6 +1249,10 @@ http://127.0.0.1:8089/v1/hmac/verify
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/pm1</code></td>
+      <td>None</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET, POST /crypto-api/v1/math/pp1</code></td>
       <td>None</td>
     </tr>
     <tr>
@@ -1414,6 +1420,10 @@ http://127.0.0.1:8089/v1/hmac/verify
     <tr>
       <td><strong>Pollard’s p − 1</strong></td>
       <td>Two-stage Pollard’s $p-1$ algorithm ($B_1, B_2$) for composite integers with smooth prime factors.</td>
+    </tr>
+    <tr>
+      <td><strong>Williams’s p + 1</strong></td>
+      <td>Williams’s $p+1$ algorithm ($B_1$, starting Lucas parameter $P$, seed count) using an $O(\log k)$ binary Lucas ladder.</td>
     </tr>
     <tr>
       <td><strong>Lenstra ECM</strong></td>
@@ -1594,6 +1604,8 @@ POST /crypto-api/v1/factordb/improve
     </span><span class="s2">"POST /v1/math/perfect"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /v1/math/pm1"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"POST /v1/math/pm1"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"GET /v1/math/pp1"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"POST /v1/math/pp1"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /v1/math/ecm"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"POST /v1/math/ecm"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /v1/math/dixon"</span><span class="p">,</span><span class="w">
@@ -2139,6 +2151,45 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
   </span><span class="nl">"steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w">
   </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Found non-trivial factor p = 1009 in Stage 1"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="williamss-p1-integer-factorization-v1mathpp1">Williams’s $p+1$ integer factorization (<code class="language-plaintext highlighter-rouge">/v1/math/pp1</code>)</h4>
+
+<p>Executes Williams’s $p+1$ algorithm using an $O(\log k)$ binary Lucas sequence ladder ($V_k(P, 1) \bmod n$) to find non-trivial factors of composite integer $n$ when some prime factor $p$ has $p+1$ smooth up to $B_1$. Checks the discriminant $\gcd(P^2 - 4, n)$ before each seed and tries consecutive starting parameters $P, P+1, \dots$ up to <code class="language-plaintext highlighter-rouge">seeds</code>.</p>
+
+<p>Parameters:</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">n</code> (integer, required): composite integer to factor ($n \ge 2$).</li>
+  <li><code class="language-plaintext highlighter-rouge">b1</code> (integer, optional, default: 1000): Stage 1 smoothness bound ($2 \le B_1 \le 1\,000\,000$).</li>
+  <li><code class="language-plaintext highlighter-rouge">p</code> (integer, optional, default: 3): starting Lucas parameter $P$ ($P \ge 3$).</li>
+  <li><code class="language-plaintext highlighter-rouge">seeds</code> (integer, optional, default: 10): maximum Lucas parameters to try ($1 \le \text{seeds} \le 100$).</li>
+</ul>
+
+<p>Errors: <code class="language-plaintext highlighter-rouge">400 Bad Request</code> if <code class="language-plaintext highlighter-rouge">n</code> is missing or <code class="language-plaintext highlighter-rouge">&lt; 2</code>, or if <code class="language-plaintext highlighter-rouge">p &lt; 3</code>.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-sS</span> <span class="s2">"https://abhrankan.duckdns.org/crypto-api/v1/math/pp1?n=100860553&amp;b1=32&amp;p=3&amp;seeds=10"</span>
+</code></pre></div></div>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"n"</span><span class="p">:</span><span class="w"> </span><span class="mi">100860553</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"factor"</span><span class="p">:</span><span class="w"> </span><span class="mi">10007</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"cofactor"</span><span class="p">:</span><span class="w"> </span><span class="mi">10079</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"success"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"stage"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"b1"</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"p_seed"</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"seeds_tested"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"p_plus_1"</span><span class="p">:</span><span class="w"> </span><span class="mi">10008</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"p_plus_1_factors"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"prime"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nl">"power"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"prime"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nl">"power"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">},</span><span class="w">
+    </span><span class="p">{</span><span class="w"> </span><span class="nl">"prime"</span><span class="p">:</span><span class="w"> </span><span class="mi">139</span><span class="p">,</span><span class="w"> </span><span class="nl">"power"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"p_plus_1_expression"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2^3 * 3^2 * 139"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"steps"</span><span class="p">:</span><span class="w"> </span><span class="mi">70</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Factor found in Stage 1 with P = 9"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"elapsed_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">51</span><span class="w">
 </span><span class="p">}</span><span class="w">
 </span></code></pre></div></div>
 
