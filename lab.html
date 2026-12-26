@@ -508,6 +508,42 @@
               <output id="crypto-pm1-result" class="lab-result" aria-live="polite">Enter composite n and smoothness bounds B1, B2.</output>
             </form>
 
+            <form id="crypto-pp1-form" class="lab-form crypto-tool">
+              <div>
+                <p class="lab-eyebrow">Lucas sequence factorization</p>
+                <h3>Williams's <em>p</em> + 1 factoring</h3>
+              </div>
+              <label for="crypto-pp1-n">Composite integer to factor (<em>n</em> &ge; 3)</label>
+              <input id="crypto-pp1-n" name="n" type="text" inputmode="numeric" value="100860553" required>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem;">
+                <div>
+                  <label for="crypto-pp1-b1">Stage 1 (<span class="lab-math"><em>B</em><sub>1</sub></span>)</label>
+                  <input id="crypto-pp1-b1" name="b1" type="number" min="2" max="1000000" value="32">
+                </div>
+                <div>
+                  <label for="crypto-pp1-p">Start <span class="lab-math"><em>P</em></span></label>
+                  <input id="crypto-pp1-p" name="p" type="number" min="3" value="3">
+                </div>
+                <div>
+                  <label for="crypto-pp1-seeds">Seeds</label>
+                  <input id="crypto-pp1-seeds" name="seeds" type="number" min="1" max="100" value="10">
+                </div>
+              </div>
+
+              <div style="margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;">
+                <span class="lab-muted" style="font-size: 0.8rem;">Presets:</span>
+                <button type="button" class="lab-button lab-button--secondary pp1-preset-btn" style="padding: 0.15rem 0.45rem; font-size: 0.75rem;" data-n="100860553" data-b1="32" data-p="3" data-seeds="10">100860553 (32-smooth)</button>
+                <button type="button" class="lab-button lab-button--secondary pp1-preset-btn" style="padding: 0.15rem 0.45rem; font-size: 0.75rem;" data-n="91" data-b1="20" data-p="3" data-seeds="10">91 (7 &times; 13)</button>
+              </div>
+
+              <div class="lab-actions">
+                <button class="lab-button" type="submit" data-idle-label="Factor via p + 1">Factor via <em>p</em> + 1</button>
+                <button id="clear-crypto-pp1" class="lab-button lab-button--secondary" type="button">Clear</button>
+              </div>
+              <output id="crypto-pp1-result" class="lab-result" aria-live="polite">Enter composite n, smoothness bound B1, starting P, and seed count.</output>
+            </form>
+
             <form id="crypto-ecm-form" class="lab-form crypto-tool">
               <div>
                 <p class="lab-eyebrow">Elliptic curve factorization</p>
@@ -1140,7 +1176,7 @@
       </section>
     </main>
 
-    <script src="assets/lab-api.js?v=14.3" defer></script>
+    <script src="assets/lab-api.js?v=14.4" defer></script>
     <footer>
         <p>&copy; 2026 Abhrankan Chakrabarti</p>
     </footer>

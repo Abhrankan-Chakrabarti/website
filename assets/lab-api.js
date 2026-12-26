@@ -141,6 +141,13 @@ const cryptoPm1B1 = document.querySelector("#crypto-pm1-b1");
 const cryptoPm1B2 = document.querySelector("#crypto-pm1-b2");
 const cryptoPm1Result = document.querySelector("#crypto-pm1-result");
 const clearCryptoPm1Button = document.querySelector("#clear-crypto-pm1");
+const cryptoPp1Form = document.querySelector("#crypto-pp1-form");
+const cryptoPp1N = document.querySelector("#crypto-pp1-n");
+const cryptoPp1B1 = document.querySelector("#crypto-pp1-b1");
+const cryptoPp1P = document.querySelector("#crypto-pp1-p");
+const cryptoPp1Seeds = document.querySelector("#crypto-pp1-seeds");
+const cryptoPp1Result = document.querySelector("#crypto-pp1-result");
+const clearCryptoPp1Button = document.querySelector("#clear-crypto-pp1");
 
 const cryptoEcmForm = document.querySelector("#crypto-ecm-form");
 const cryptoEcmN = document.querySelector("#crypto-ecm-n");
@@ -2249,6 +2256,65 @@ function clearCryptoPm1() {
   clearTelemetry(cryptoPm1Result);
 }
 
+async function runCryptoPp1(event) {
+  if (event) event.preventDefault();
+  const nRaw = cryptoPp1N.value.trim();
+  const b1Raw = cryptoPp1B1.value.trim();
+  const pRaw = cryptoPp1P.value.trim();
+  const seedsRaw = cryptoPp1Seeds.value.trim();
+
+  if (!/^[1-9]\d*$/.test(nRaw)) {
+    cryptoPp1Result.textContent = "Enter a valid integer n ≥ 3.";
+    return;
+  }
+  const nVal = BigInt(nRaw);
+  if (nVal < 3n) {
+    cryptoPp1Result.textContent = "Integer n must be composite and ≥ 3.";
+    return;
+  }
+
+  const queryParams = new URLSearchParams({ n: nRaw });
+  if (b1Raw && /^[1-9]\d*$/.test(b1Raw)) queryParams.set("b1", b1Raw);
+  if (pRaw && /^\d+$/.test(pRaw)) queryParams.set("p", pRaw);
+  if (seedsRaw && /^[1-9]\d*$/.test(seedsRaw)) queryParams.set("seeds", seedsRaw);
+
+  const button = cryptoPp1Form.querySelector("button[type='submit']");
+  cryptoPp1Result.textContent = "Factoring via Williams's p + 1...";
+  setBusy(button, true, "Factoring");
+  try {
+    const data = await fetchCryptoJson(
+      `/v1/math/pp1?${queryParams.toString()}`,
+      {},
+      cryptoPp1Result
+    );
+    if (data.success && data.factor) {
+      const stageLabel = data.stage === 1 ? "Stage 1" : "Initial GCD";
+      let html = `<strong>${data.n.toLocaleString()}</strong> = <code>${data.factor.toLocaleString()} &times; ${data.cofactor.toLocaleString()}</code><br>` +
+        `<span class="lab-muted">Found in <strong>${stageLabel}</strong> (B1 = ${data.b1.toLocaleString()}, P = ${data.p_seed.toLocaleString()}, tested ${data.seeds_tested}) &bull; ${data.steps} ${data.steps === 1 ? "step" : "steps"} in ${data.elapsed_us.toLocaleString()} &mu;s</span>`;
+      if (data.p_plus_1_expression) {
+        html += `<br><span class="lab-muted">Smoothness: p + 1 = ${data.p_plus_1.toLocaleString()} = <code>${escapeHtml(data.p_plus_1_expression)}</code></span>`;
+      }
+      cryptoPp1Result.innerHTML = html;
+    } else {
+      cryptoPp1Result.innerHTML = `<strong>${data.n.toLocaleString()}</strong>: ${escapeHtml(data.message)}<br>` +
+        `<span class="lab-muted">Evaluated ${data.steps} steps (B1 = ${data.b1.toLocaleString()}, P = ${data.p_seed.toLocaleString()}, tested ${data.seeds_tested}) in ${data.elapsed_us.toLocaleString()} &mu;s</span>`;
+    }
+  } catch (error) {
+    cryptoPp1Result.textContent = error.message;
+  } finally {
+    setBusy(button, false, "Factor via p + 1");
+  }
+}
+
+function clearCryptoPp1() {
+  cryptoPp1N.value = "100860553";
+  cryptoPp1B1.value = "32";
+  cryptoPp1P.value = "3";
+  cryptoPp1Seeds.value = "10";
+  cryptoPp1Result.textContent = "Enter composite n, smoothness bound B1, starting P, and seed count.";
+  clearTelemetry(cryptoPp1Result);
+}
+
 async function runCryptoEcm(event) {
   if (event) event.preventDefault();
   const nRaw = cryptoEcmN.value.trim();
@@ -3088,6 +3154,17 @@ document.querySelectorAll(".pm1-preset-btn").forEach(btn => {
     if (cryptoPm1B1 && btn.dataset.b1) cryptoPm1B1.value = btn.dataset.b1;
     if (cryptoPm1B2 && btn.dataset.b2) cryptoPm1B2.value = btn.dataset.b2;
     runCryptoPm1();
+  });
+});
+cryptoPp1Form?.addEventListener("submit", runCryptoPp1);
+clearCryptoPp1Button?.addEventListener("click", clearCryptoPp1);
+document.querySelectorAll(".pp1-preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (cryptoPp1N && btn.dataset.n) cryptoPp1N.value = btn.dataset.n;
+    if (cryptoPp1B1 && btn.dataset.b1) cryptoPp1B1.value = btn.dataset.b1;
+    if (cryptoPp1P && btn.dataset.p) cryptoPp1P.value = btn.dataset.p;
+    if (cryptoPp1Seeds && btn.dataset.seeds) cryptoPp1Seeds.value = btn.dataset.seeds;
+    runCryptoPp1();
   });
 });
 cryptoEcmForm?.addEventListener("submit", runCryptoEcm);

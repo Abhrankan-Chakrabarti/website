@@ -226,6 +226,28 @@ test.describe('Lab Regression & Smoke Suite — https://abhrankan.duckdns.org/la
             }),
           });
         }
+        if (url.includes('/crypto-api/v1/math/pp1')) {
+          return route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({
+              n: 100860553,
+              factor: 10007,
+              cofactor: 10079,
+              success: true,
+              stage: 1,
+              b1: 32,
+              p_seed: 9,
+              seeds_tested: 7,
+              p_plus_1: 10008,
+              p_plus_1_factors: [{ prime: 2, power: 3 }, { prime: 3, power: 2 }, { prime: 139, power: 1 }],
+              p_plus_1_expression: '2^3 * 3^2 * 139',
+              steps: 70,
+              message: 'Factor found in Stage 1 with P = 9',
+              elapsed_us: 51,
+            }),
+          });
+        }
         if (url.includes('/crypto-api/v1/math/squfof')) {
           return route.fulfill({
             status: 200,
@@ -789,6 +811,16 @@ test.describe('Lab Regression & Smoke Suite — https://abhrankan.duckdns.org/la
       await expect(result).toContainText('1,393,429');
       await expect(result).toContainText('1,009 × 1,381');
       await expect(result).toContainText('Stage 1');
+    });
+
+    test('Williams\'s p + 1 factors composite integer 100860553 (10007 × 10079)', async ({ page }) => {
+      await page.goto('/lab.html');
+      await page.click('#crypto-pp1-form button[type="submit"]');
+      const result = page.locator('#crypto-pp1-result');
+      await expect(result).toContainText('100,860,553');
+      await expect(result).toContainText('10,007 × 10,079');
+      await expect(result).toContainText('Stage 1');
+      await expect(result).toContainText('2^3 * 3^2 * 139');
     });
   });
 });
