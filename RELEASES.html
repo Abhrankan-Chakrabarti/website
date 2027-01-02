@@ -58,6 +58,13 @@
 
       <h1 id="releases">Releases</h1>
 
+<h3 id="crypto-lab-v0341--2027-01-02">[crypto-lab v0.34.1] — 2027-01-02</h3>
+<p><strong>Discrete-log Concurrency &amp; Memory Limit.</strong></p>
+<ul>
+  <li>Serialized memory-heavy discrete-log requests (<code class="language-plaintext highlighter-rouge">/v1/math/dlog</code>, <code class="language-plaintext highlighter-rouge">/v1/math/dh/crack</code>) through a single-permit <code class="language-plaintext highlighter-rouge">run_heavy_bound</code> queue so peak BSGS table usage stays near one table (~136 MiB).</li>
+  <li>Retained permits inside the blocking closure if a client disconnects mid-request, and added a 15-second wait timeout returning <code class="language-plaintext highlighter-rouge">503 Service Unavailable</code>.</li>
+</ul>
+
 <h3 id="crypto-lab-v0340--2026-12-26">[crypto-lab v0.34.0] — 2026-12-26</h3>
 <p><strong>Williams’s $p + 1$ Factorization.</strong></p>
 <ul>

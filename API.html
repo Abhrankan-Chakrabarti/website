@@ -1540,7 +1540,7 @@ POST /crypto-api/v1/factordb/improve
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"service"</span><span class="p">:</span><span class="w"> </span><span class="s2">"crypto-lab"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="s2">"v1"</span><span class="p">,</span><span class="w">
-  </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.34.0"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.34.1"</span><span class="p">,</span><span class="w">
   </span><span class="nl">"endpoints"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
     </span><span class="s2">"GET /health"</span><span class="p">,</span><span class="w">
     </span><span class="s2">"GET /v1/info"</span><span class="p">,</span><span class="w">
@@ -2350,6 +2350,7 @@ curl <span class="nt">-sS</span> <span class="nt">-H</span> <span class="s2">"Co
   <li><code class="language-plaintext highlighter-rouge">413</code> — body or field too large</li>
   <li><code class="language-plaintext highlighter-rouge">415</code> — non-JSON operation request</li>
   <li><code class="language-plaintext highlighter-rouge">404</code> — unknown route</li>
+  <li><code class="language-plaintext highlighter-rouge">503</code> — a memory-heavy discrete-log request (<code class="language-plaintext highlighter-rouge">/v1/math/dlog</code>, <code class="language-plaintext highlighter-rouge">/v1/math/dh/crack</code>) waited 15 seconds for its turn; retry shortly</li>
 </ul>
 
 <h3 id="security-boundary">Security boundary</h3>

@@ -1110,7 +1110,7 @@ curl -sS https://abhrankan.duckdns.org/crypto-api/v1/info
 {
   "service": "crypto-lab",
   "api": "v1",
-  "version": "0.34.0",
+  "version": "0.34.1",
   "endpoints": [
     "GET /health",
     "GET /v1/info",
@@ -1938,6 +1938,7 @@ curl -sS "https://abhrankan.duckdns.org/crypto-api/v1/math/squfof?n=84923"
 - `413` — body or field too large
 - `415` — non-JSON operation request
 - `404` — unknown route
+- `503` — a memory-heavy discrete-log request (`/v1/math/dlog`, `/v1/math/dh/crack`) waited 15 seconds for its turn; retry shortly
 
 ### Security boundary
 
